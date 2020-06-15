@@ -1,0 +1,189 @@
+## 1. Transitions only work in certain cases
+
+Vue provides a transition wrapper component, allowing you to add entering/leaving transitions for any element or component in the following contexts:
+
+- Conditional rendering (using v-if)
+- Conditional display (using v-show)
+- Dynamic components
+- Component root nodes
+
+#### Not mentioned explicitly in the docs but sometimes when the component doesn't change, but data inside it changes, adding a unique `:key` attribute that changes as the data changes, makes the element transitionable too.
+I used this^ in Mitali's birthday project,
+```
+<template>
+...
+  <transition name="fade" mode="out-in">
+    <Wish :key="counter" :wish="wishes[counter]" />
+  </transition>
+...
+</template>
+<script>
+export default {
+  data() {
+    return {
+      counter: 0
+    };
+  },
+  mounted() {
+    setInterval(() => {
+      if (this.counter === this.wishes.length - 1) this.counter = 0;
+      else this.counter++;
+    }, 9000);
+  },
+  computed: {
+    wishes() {
+      return this.$store.state.wishes;
+    }
+  }
+}
+</script>
+```
+[Here](https://vuejs.org/v2/api/#key) you can find about the key attribute (Notice how it mentions that it can trigger transitions).
+You can refer the docs to read more [here](https://vuejs.org/v2/guide/transitions.html#Transitioning-Single-Elements-Components).
+
+## 2. Making any component respond to v-model/making custom input components
+
+By default, v-model on a component uses value as the prop and input as the event, but some input types such as checkboxes and radio buttons may want to use the value attribute for a different purpose. Using the model option can avoid a conflict in such cases.
+We need to add a prop and dispatch an event on changes, then we define a model:
+
+```
+export default {
+  model: {
+    prop: 'selectedOption',
+    event: 'updateSelectedOption'
+  },
+}
+```
+
+Example from docs:
+```
+Vue.component('base-checkbox', {
+  model: {
+    prop: 'checked',
+    event: 'change'
+  },
+  props: {
+    checked: Boolean
+  },
+  template: `
+    <input
+      type="checkbox"
+      v-bind:checked="checked"
+      v-on:change="$emit('change', $event.target.checked)"
+    >
+  `
+})
+```
+We implemented this in the case of Foodouken's dropdown. For further reading, click [here](https://vuejs.org/v2/guide/components-custom-events.html#Customizing-Component-v-model).
+
+## 4. To access parent's meta field
+
+https://github.com/vuejs/vue-router/issues/704#issuecomment-250788821
+
+## 5. Router props: Function mode
+
+You can create a function that returns props. This allows you to cast parameters into other types, combine static values with route-based values, etc.
+```
+const router = new VueRouter({
+  routes: [
+    { path: '/search', component: SearchUser, props: (route) => ({ query: route.query.q }) }
+  ]
+})
+```
+The URL /search?q=vue would pass {query: 'vue'} as props to the SearchUser component.
+
+Try to keep the props function stateless, as it's only evaluated on route changes. Use a wrapper component if you need state to define the props, that way vue can react to state changes.
+
+For further reading, click [here](https://router.vuejs.org/guide/essentials/passing-props.html#object-mode).
+
+## 6. Meta object, vue router
+
+Meta object in vue-router can be used to pass extra info with each route. 
+It can also be used to generate meta tags (what I did for Daix.co). 
+You can have any meta property be a function that accepts `route` as a param, eg:
+```
+{
+   path: '/page1',
+   component: Page1Component,
+   meta: {
+      title: route => `dynamic title is ${route.query.param}`
+   }
+}
+```
+
+## 7. Javascript line breaks don't work in vue template by default.
+
+The CSS property `whitespace: pre-wrap` ensures that Whitespace is preserved by the browser. 
+Text will wrap when necessary, and on line breaks.
+
+## 8. `v-model` modifiers
+
+- `.lazy` - listen to change events instead of input
+- `.number` - cast valid input string to numbers
+- `.trim` - trim input
+
+Click [here](https://vuejs.org/v2/api/#v-model) to read more.
+
+## 9. v-html
+
+Updates the element’s innerHTML. **Note that the contents are inserted as plain HTML - they will not be compiled as Vue templates.** If you find yourself trying to compose templates using v-html, try to rethink the solution by using components instead.
+
+> Dynamically rendering arbitrary HTML on your website can be very dangerous because it can easily lead to **XSS attacks**. Only use v-html on trusted content and never on user-provided content.
+
+> In **single-file components**, scoped styles will not apply to content inside v-html, because that HTML is not processed by Vue’s template compiler. If you want to target `v-html` content with scoped CSS, you can instead use CSS modules or an additional, global `<style>` element with a manual scoping strategy such as BEM.
+
+Click [here](https://vuejs.org/v2/api/#v-html) to read more.
+
+## 10. v-text
+
+Updates the element’s textContent. If you need to update the part of textContent, you should use `{{ Mustache }}` interpolations.
+
+```
+<span v-text="msg"></span>
+<!-- same as -->
+<span>{{msg}}</span>
+```
+Click [here](https://vuejs.org/v2/api/#v-text) to read more.
+
+## 11. Vue lifecycle hooks use template pattern.
+
+To read about template design pattern, click [here](https://sourcemaking.com/design_patterns/template_method).
+
+## 12. Image load and error events:
+
+On the image tag in Vue, you can listen to the `load` and `error` events to know if the src has loaded or it has given error.
+
+## 13. errorCaptured hook
+
+It does not capture all errors, using a global error handler is recommended. i spoke about this in my talk at Vue.js Berlin.
+
+## 14. v-pre
+
+Note: It does not expect expression.
+
+Usage:
+
+Skip compilation for this element and all its children. You can use this for displaying raw mustache tags. Skipping large numbers of nodes with no directives on them can also speed up compilation.
+
+Example:
+
+`<span v-pre>{{ this will not be compiled }}</span>`
+
+Click [here](https://vuejs.org/v2/api/#v-pre) to know more.
+
+## 15. v-cloak
+
+This directive will remain on the element until the associated Vue instance finishes compilation. Combined with CSS rules such as:
+```
+[v-cloak] { 
+  display: none 
+}
+```
+```
+<div v-cloak>
+  {{ message }}
+</div>
+``` 
+This directive can be used to hide un-compiled mustache bindings until the Vue instance is ready.
+
+Click [here](https://vuejs.org/v2/api/#v-cloak) to read more.
