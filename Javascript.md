@@ -1,0 +1,145 @@
+## 1. Console string manipulation patterns:
+
+What you are seeing there is the string substitution patterns that are built into console.log() or console.debug().
+
+The pattern goes as I have presented below:
+
+`%s` for a String
+
+`%d` or `%i` for Number
+
+`%f` for Floating points
+
+`%o` for an Object
+
+`%j` for a JSON
+
+So essentially you are replacing the specifier with the values supplied as so:
+```
+var name = 'Chris';
+console.log('Hi, my name is %s.', name);
+// Hi, my name is Chris.
+
+console.debug('Hi, my name is %s.', name);
+// Hi, my name is Chris.
+```
+Link to the source can be found [here](https://stackoverflow.com/a/42406242/13372062).
+
+## 2. Base64 encoding/decoding
+
+We can use the window methods `btoa()` & `atob()` to encode a string into base64 and decode it.
+
+```
+var str = "Hello World!";
+var enc = window.btoa(str); //SGVsbG8gV29ybGQh
+var dec = window.atob(enc); //Hello World!
+```
+_Note: You can try without the `window.` too, it works without it in dev console._
+You can read more about it [here](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/atob).
+
+## 3. Continously running functions
+
+We can use setInterval to execute a function after said intervals.
+
+```
+var intervalID = window.setInterval(myCallback, 500, 'Parameter 1', 'Parameter 2');
+
+function myCallback(a, b)
+{
+ // Your code here
+ // Parameters are purely optional.
+ console.log(a);
+ console.log(b);
+}
+```
+or
+```
+setInterval(function(){ 
+  alert("Hello"); 
+ }, 3000);
+```
+here ^, he first execution will take place after 3000ms.
+
+For further reading, click [here](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/setInterval).
+
+## 4. A function to be executed after the timer expires.
+
+We can use setTimeout to call a function after a set period of time.
+
+```
+function delayedAlert() {
+  timeoutID = window.setTimeout(window.alert, 2*1000, 'That was really slow!');
+}
+
+function clearAlert() {
+  window.clearTimeout(timeoutID);
+}
+```
+
+An example that I once used: 
+```
+setTimeout(() => {
+  this.$confetti.stop();
+}, 5000);
+```
+
+For further reading, click [here](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/setTimeout).
+
+## 5. Why do in some cases we write `window.` while in some cases we don't, yet it works either way?
+
+It's because it's explicit, so nobody thinks you're just accidentally assigning to a global variable.
+For reading the full explanation, go [here](https://stackoverflow.com/questions/33305936/why-do-we-write-window).
+
+## 6. Self invoking functions.
+
+Function expressions can be made "self-invoking".
+A self-invoking expression is invoked (started) automatically, without being called.
+Function expressions will execute automatically if the expression is followed by ().
+You cannot self-invoke a function declaration.
+You have to add parentheses around the function to indicate that it is a function expression:
+
+```
+(function () {
+  var x = "Hello!!";  // I will invoke myself
+})();
+```
+The function above is actually an anonymous self-invoking function (function without name).
+
+For further reading about functions, click [here](https://www.w3schools.com/js/js_function_definition.asp).
+
+## 7. Using reduce() to create an contact list grouped by first letter of each contact name.
+
+Assuming the list is sorted.
+```
+let rawData = [
+  { name : 'Animals', id : 10},
+  { name : 'Batteries', id : 7},
+  { name : 'Baggage', id : 12 },
+  { name : 'Cake', id : 7},
+]
+
+let data = rawData.reduce((r, e) => {
+  // get first letter of name of current element
+  let group = e.name[0];
+  // if there is no property in accumulator with this letter create it
+  if(!r[group]) r[group] = {group, children: [e]}
+  // if there is push current element to children array for that letter
+  else r[group].children.push(e);
+  // return accumulator
+  return r;
+}, {})
+
+// since data at this point is an object, to get array of values
+// we use Object.values method
+let result = Object.values(data)
+
+console.log(result)
+```
+
+Read the whole discussion [here](https://stackoverflow.com/questions/51009090/sort-and-group-objects-alphabetically-by-first-letter-javascript).
+
+## 8. JavaScript Loading Priorities in Chrome
+
+The image can be found [here](https://miro.medium.com/max/2363/1*mup-d72EhOKZgrmGCkhizg.png)
+![JS Loading priorities](https://miro.medium.com/max/2363/1*mup-d72EhOKZgrmGCkhizg.png)
+The full article can be found [here](https://medium.com/dev-channel/javascript-loading-priorities-in-chrome-57c54cfa6672)
