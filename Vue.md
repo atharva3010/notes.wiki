@@ -187,3 +187,7 @@ This directive will remain on the element until the associated Vue instance fini
 This directive can be used to hide un-compiled mustache bindings until the Vue instance is ready.
 
 Click [here](https://vuejs.org/v2/api/#v-cloak) to read more.
+
+## 16. Destruction hooks aren't fired on window reload/app refresh.
+
+When we reload/refresh the app, the destruction hooks of the component aren't called.
