@@ -143,3 +143,7 @@ Read the whole discussion [here](https://stackoverflow.com/questions/51009090/so
 The image can be found [here](https://miro.medium.com/max/2363/1*mup-d72EhOKZgrmGCkhizg.png)
 ![JS Loading priorities](https://miro.medium.com/max/2363/1*mup-d72EhOKZgrmGCkhizg.png)
 The full article can be found [here](https://medium.com/dev-channel/javascript-loading-priorities-in-chrome-57c54cfa6672)
+
+## 9. Gitlab FE Development Guide
+
+https://docs.gitlab.com/ee/development/fe_guide/
