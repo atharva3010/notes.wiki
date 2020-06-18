@@ -191,3 +191,7 @@ Click [here](https://vuejs.org/v2/api/#v-cloak) to read more.
 ## 16. Destruction hooks aren't fired on window reload/app refresh.
 
 When we reload/refresh the app, the destruction hooks of the component aren't called.
+
+## 16. 7 secret patterns
+
+https://github.com/chrisvfritz/7-secret-patterns/blob/master/slides-2018-03-03-spotlight-export.pdf
