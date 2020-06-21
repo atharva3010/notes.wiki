@@ -9,7 +9,7 @@ Vue provides a transition wrapper component, allowing you to add entering/leavin
 
 #### Not mentioned explicitly in the docs but sometimes when the component doesn't change, but data inside it changes, adding a unique `:key` attribute that changes as the data changes, makes the element transitionable too.
 I used this^ in Mitali's birthday project,
-```
+```html
 <template>
 ...
   <transition name="fade" mode="out-in">
@@ -46,7 +46,7 @@ You can refer the docs to read more [here](https://vuejs.org/v2/guide/transition
 By default, v-model on a component uses value as the prop and input as the event, but some input types such as checkboxes and radio buttons may want to use the value attribute for a different purpose. Using the model option can avoid a conflict in such cases.
 We need to add a prop and dispatch an event on changes, then we define a model:
 
-```
+```js
 export default {
   model: {
     prop: 'selectedOption',
@@ -56,7 +56,7 @@ export default {
 ```
 
 Example from docs:
-```
+```js
 Vue.component('base-checkbox', {
   model: {
     prop: 'checked',
@@ -83,16 +83,16 @@ https://github.com/vuejs/vue-router/issues/704#issuecomment-250788821
 ## 5. Router props: Function mode
 
 You can create a function that returns props. This allows you to cast parameters into other types, combine static values with route-based values, etc.
-```
+```js
 const router = new VueRouter({
   routes: [
     { path: '/search', component: SearchUser, props: (route) => ({ query: route.query.q }) }
   ]
 })
 ```
-The URL /search?q=vue would pass {query: 'vue'} as props to the SearchUser component.
+The URL `/search?q=vue` would pass `{query: 'vue'}` as props to the SearchUser component.
 
-Try to keep the props function stateless, as it's only evaluated on route changes. Use a wrapper component if you need state to define the props, that way vue can react to state changes.
+Try to keep the props function stateless, as it's only evaluated on route changes. Use a wrapper component if you need the state to define the props, that way vue can react to state changes.
 
 For further reading, click [here](https://router.vuejs.org/guide/essentials/passing-props.html#object-mode).
 
@@ -101,7 +101,7 @@ For further reading, click [here](https://router.vuejs.org/guide/essentials/pass
 Meta object in vue-router can be used to pass extra info with each route. 
 It can also be used to generate meta tags (what I did for Daix.co). 
 You can have any meta property be a function that accepts `route` as a param, eg:
-```
+```js
 {
    path: '/page1',
    component: Page1Component,
@@ -138,7 +138,7 @@ Click [here](https://vuejs.org/v2/api/#v-html) to read more.
 
 Updates the element’s textContent. If you need to update the part of textContent, you should use `{{ Mustache }}` interpolations.
 
-```
+```html
 <span v-text="msg"></span>
 <!-- same as -->
 <span>{{msg}}</span>
@@ -167,19 +167,21 @@ Skip compilation for this element and all its children. You can use this for dis
 
 Example:
 
-`<span v-pre>{{ this will not be compiled }}</span>`
+```html
+<span v-pre>{{ this will not be compiled }}</span>
+```
 
 Click [here](https://vuejs.org/v2/api/#v-pre) to know more.
 
 ## 15. v-cloak
 
 This directive will remain on the element until the associated Vue instance finishes compilation. Combined with CSS rules such as:
-```
+```css
 [v-cloak] { 
   display: none 
 }
 ```
-```
+```html
 <div v-cloak>
   {{ message }}
 </div>
