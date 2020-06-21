@@ -1,21 +1,21 @@
 ## 1. Axios issue with sending array as query params:
 
 Recently, we were having issues in Volkswagen project, while sending articleIds array as query params, it was turning out like this:  
-`https://stagingapi.whynot.earth/api/v0/volkswagen/jumpstart/2020-05-21T03:30:00/preview?articleIds[]=216&articleIds[]=220&articleIds[]=219`  
+https://stagingapi.whynot.earth/api/v0/volkswagen/jumpstart/2020-05-21T03:30:00/preview?articleIds[]=216&articleIds[]=220&articleIds[]=219  
 while it should have looked like this:  
-`https://stagingapi.whynot.earth/api/v0/volkswagen/jumpstart/2020-05-21T03:30:00/preview?articleIds=216&articleIds=220&articleIds=219`
+https://stagingapi.whynot.earth/api/v0/volkswagen/jumpstart/2020-05-21T03:30:00/preview?articleIds=216&articleIds=220&articleIds=219
 
 The solution is to use a paramsSerialiser, it's mentioned in the docs like this:
 _`paramsSerializer` is an optional function in charge of serializing `params`_
 (e.g. https://www.npmjs.com/package/qs, http://api.jquery.com/jquery.param/)
-```
+```js
   paramsSerializer: function(params) {
     return Qs.stringify(params, {arrayFormat: 'brackets'})
   },
 ```
 
 In our implementation, it looks something like this:
-```
+```js
 update_preview_link({ state }, payload) {
       if (payload === '') {
         state.preview_link = payload;
