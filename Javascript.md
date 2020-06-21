@@ -15,7 +15,7 @@ The pattern goes as I have presented below:
 `%j` for a JSON
 
 So essentially you are replacing the specifier with the values supplied as so:
-```
+```js
 var name = 'Chris';
 console.log('Hi, my name is %s.', name);
 // Hi, my name is Chris.
@@ -29,7 +29,7 @@ Link to the source can be found [here](https://stackoverflow.com/a/42406242/1337
 
 We can use the window methods `btoa()` & `atob()` to encode a string into base64 and decode it.
 
-```
+```js
 var str = "Hello World!";
 var enc = window.btoa(str); //SGVsbG8gV29ybGQh
 var dec = window.atob(enc); //Hello World!
@@ -41,7 +41,7 @@ You can read more about it [here](https://developer.mozilla.org/en-US/docs/Web/A
 
 We can use setInterval to execute a function after said intervals.
 
-```
+```js
 var intervalID = window.setInterval(myCallback, 500, 'Parameter 1', 'Parameter 2');
 
 function myCallback(a, b)
@@ -53,7 +53,7 @@ function myCallback(a, b)
 }
 ```
 or
-```
+```js
 setInterval(function(){ 
   alert("Hello"); 
  }, 3000);
@@ -66,7 +66,7 @@ For further reading, click [here](https://developer.mozilla.org/en-US/docs/Web/A
 
 We can use setTimeout to call a function after a set period of time.
 
-```
+```js
 function delayedAlert() {
   timeoutID = window.setTimeout(window.alert, 2*1000, 'That was really slow!');
 }
@@ -98,7 +98,7 @@ Function expressions will execute automatically if the expression is followed by
 You cannot self-invoke a function declaration.
 You have to add parentheses around the function to indicate that it is a function expression:
 
-```
+```js
 (function () {
   var x = "Hello!!";  // I will invoke myself
 })();
@@ -110,7 +110,7 @@ For further reading about functions, click [here](https://www.w3schools.com/js/j
 ## 7. Using reduce() to create an contact list grouped by first letter of each contact name.
 
 Assuming the list is sorted.
-```
+```js
 let rawData = [
   { name : 'Animals', id : 10},
   { name : 'Batteries', id : 7},
