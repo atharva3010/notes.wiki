@@ -197,3 +197,21 @@ When we reload/refresh the app, the destruction hooks of the component aren't ca
 ## 16. 7 secret patterns
 
 https://github.com/chrisvfritz/7-secret-patterns/blob/master/slides-2018-03-03-spotlight-export.pdf
+
+## 17. add prefix to routes without need of parent route and parent component
+
+```js
+//router.js
+
+// If you use prefixRoutes function, make sure that your child routes start with a '/'
+function prefixRoutes(prefix, routes) {
+  return routes.map(route => {
+    route.path = prefix + '' + route.path;
+    return route;
+  });
+}
+
+const routes = [
+  ...prefixRoutes('/tenant/:tenantSlug/menu', [...tenantCMSRoutes]),
+];
+```
