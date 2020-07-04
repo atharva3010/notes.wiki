@@ -13,13 +13,13 @@ Visual Studio Code allows you to define [Custom Data for CSS Language Service](h
 
 For example, in your workspace’s .vscode/settings.json you can add:
 
-```json
+```js
 {
   "css.customData": [".vscode/css_custom_data.json"]
 }
 ```
 And then in .vscode/css_custom_data.json add:
-```json
+```js
 {
   "atDirectives": [
     {
@@ -38,7 +38,7 @@ And then in .vscode/css_custom_data.json add:
 Note that you will have to reload the VS Code window for the change to be picked up.
 
 Here is a copy of .vscode/css_custom_data.json, which contains all directives with short usage snippets (which in turn get syntax highlighted in vs code):
-```json
+```js
 {
   "version": 1.1,
   "atDirectives": [
