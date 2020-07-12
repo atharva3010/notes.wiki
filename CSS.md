@@ -86,3 +86,23 @@ Here is a copy of .vscode/css_custom_data.json, which contains all directives wi
 }
 ```
 The original answer can be found [here](https://stackoverflow.com/a/61333686/13372062).
+
+## 3. When using Vue Formulate with global styling using Tailwind, the styling gets purged
+
+We should match `*.js` files in the purge config as well.
+```js
+purge: {
+  content: ['./src/**/*.html', './src/**/*.vue', './src/**/*.js']
+}
+```
+
+## 4. iOS 100vh fix
+
+On iOS safari, 100vh causes some issues, we should use `min-height: 100vh` in conjunction to a webkit specific property to solve it:
+```css
+.min-h-screen {
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+}
+```
+Link to the article can be found [here](https://allthingssmitty.com/2020/05/11/css-fix-for-100vh-in-mobile-webkit/).
