@@ -29,3 +29,8 @@ const buttonStyles = 'bg-vanderbuild-primary';
     }
   },
 ```
+
+## 3. A way to access the input slots via schema itself.
+
+Quoting @justin-schroeder
+> @atharva3010 you can use a "slot component" to modify the slot yes. https://vueformulate.com/guide/inputs/slots/#slot-components
