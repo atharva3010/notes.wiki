@@ -106,3 +106,11 @@ On iOS safari, 100vh causes some issues, we should use `min-height: 100vh` in co
 }
 ```
 Link to the article can be found [here](https://allthingssmitty.com/2020/05/11/css-fix-for-100vh-in-mobile-webkit/).
+
+## 4. The image doesn't respect the outer div's border-radius
+Having the property `overflow-hidden` fixes the problem.
+```css
+ <div class="w-auto rounded-md overflow-hidden flex flex-col h-full">
+   <img :src="inventoryItem.image" alt="car_img" class="object-contain" />
+ </div>
+```
