@@ -105,3 +105,11 @@ Quoting @justin-schroeder
   </FormulateForm>
 ```
 https://codesandbox.io/s/vue-formulate-append-8wspp?file=/src/components/Formulate.vue
+
+## 5. Array Option Syntax for select inputs?
+
+https://github.com/wearebraid/vue-formulate/issues/184
+
+## 6. Default styles not applying in case of slotComponents?
+
+> You apply them yourself since you control the markup. They’re available in `context.classes.label`
