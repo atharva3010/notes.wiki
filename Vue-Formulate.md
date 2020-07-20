@@ -36,5 +36,72 @@ Quoting @justin-schroeder
 > @atharva3010 you can use a "slot component" to modify the slot yes. https://vueformulate.com/guide/inputs/slots/#slot-components
 
 ## 4. Icons inside inputs.
+```html
+<FormulateForm class="space-y-5" v-model="values" @submit="submitted">
+    <div>
+      <div class="font-medium text-sm mb-1">Transfer amount:</div>
+      <div class="relative flex">
+        <div
+          class="absolute inline-flex items-center justify-center border border-gray-400 text-sm bottom-0 w-12 h-full bg-gray-200 rounded-l"
+        >€</div>
+        <FormulateInput
+          type="text"
+          name="amount_0"
+          placeholder="0.00"
+          :outer-class="['w-full']"
+          :wrapper-class="['flex flex-col']"
+          :input-class="['pl-16']"
+        />
+      </div>
+    </div>
 
+    <div>
+      <div class="font-medium text-sm mb-1">Donation to United Nations:</div>
+      <div class="relative flex">
+        <FormulateInput
+          type="select"
+          name="currency"
+          :options="{ usd: 'US$', eur: '€', brl: 'R$' }"
+          :outer-class="['absolute text-sm bottom-0 w-20 bg-transparent']"
+          :wrapper-class="['']"
+          :input-class="['border-none bg-transparent focus:shadow-outline']"
+        />
+        <FormulateInput
+          type="text"
+          name="amount_1"
+          placeholder="0.00"
+          :outer-class="['w-full']"
+          :wrapper-class="['flex flex-col']"
+          :input-class="['pl-24']"
+        />
+      </div>
+    </div>
+
+    <div>
+      <div class="font-medium text-sm mb-1">Money recipient:</div>
+      <div class="relative flex">
+        <div
+          class="text-green-500 absolute inline-flex items-center justify-center bottom-0 w-10 h-full"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="21" height="21">
+            <path
+              fill="currentColor"
+              d="M19,4H5A3,3,0,0,0,2,7V17a3,3,0,0,0,3,3H19a3,3,0,0,0,3-3V7A3,3,0,0,0,19,4Zm-.41,2-5.88,5.88a1,1,0,0,1-1.42,0L5.41,6ZM20,17a1,1,0,0,1-1,1H5a1,1,0,0,1-1-1V7.41l5.88,5.88a3,3,0,0,0,4.24,0L20,7.41Z"
+            ></path>
+          </svg>
+        </div>
+        <FormulateInput
+          type="text"
+          name="amount_2"
+          placeholder="Recipient email address"
+          :outer-class="['w-full']"
+          :wrapper-class="['flex flex-col']"
+          :input-class="['pl-10']"
+        />
+      </div>
+    </div>
+
+    <FormulateInput type="submit" label="Send the money"/>
+  </FormulateForm>
+```
 https://codesandbox.io/s/vue-formulate-append-8wspp?file=/src/components/Formulate.vue
