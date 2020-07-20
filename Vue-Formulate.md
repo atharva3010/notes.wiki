@@ -34,3 +34,7 @@ const buttonStyles = 'bg-vanderbuild-primary';
 
 Quoting @justin-schroeder
 > @atharva3010 you can use a "slot component" to modify the slot yes. https://vueformulate.com/guide/inputs/slots/#slot-components
+
+## 4. Icons inside inputs.
+
+https://codesandbox.io/s/vue-formulate-append-8wspp?file=/src/components/Formulate.vue
