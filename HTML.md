@@ -3,3 +3,11 @@
 ![Output](https://i.ibb.co/kG4Hyy6/image.png)
 - [Fieldset](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset)
 - [Legend](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/legend)
+
+## 2. Preventing autofilling with autocomplete="new-password"
+
+If you are defining a user management page where a user can specify a new password for another person, and therefore you want to prevent auto-filling of password fields, you can use autocomplete="new-password".
+
+This is a hint, which browsers are not required to comply with. However modern browsers have stopped auto-filling <input> elements with autocomplete="new-password" for this very reason. For example, Firefox version 67 (see bug 1119063) stopped auto-filling in this case; however, Firefox 70 (see bug 1565407) can suggest securely-generated passwords but does not autofill a saved password. See the autocomplete compatibility table for more details.
+
+https://developer.mozilla.org/en-US/docs/Web/Security/Securing_your_site/Turning_off_form_autocompletion
