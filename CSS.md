@@ -114,3 +114,17 @@ Having the property `overflow-hidden` fixes the problem.
    <img :src="inventoryItem.image" alt="car_img" class="object-contain" />
  </div>
 ```
+
+## 5. The same class can be assigned properties later down the CSS.
+
+```css
+.text-error, .formulate-form-errors {
+  @apply text-red-500;
+  @apply text-xs;
+  @apply font-normal;
+}
+
+.formulate-form-errors {
+  @apply my-2;
+}
+```
