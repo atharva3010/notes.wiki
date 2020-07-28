@@ -113,3 +113,35 @@ https://github.com/wearebraid/vue-formulate/issues/184
 ## 6. Default styles not applying in case of slotComponents?
 
 > You apply them yourself since you control the markup. They’re available in `context.classes.label`
+
+## 7. If you use `confirm` validation rule, it will get triggered even if both inputs are empty
+
+In case the confirmation fields are optional, this can be irritating prevention from submission. To prevent this, provide a default empty string as value to the inputs.
+```js
+{
+    type: 'password',
+    name: 'password1',
+    autocomplete: 'new-password',
+    label: 'Je nieuw wachtwoord',
+    value: '',
+    validation: [
+      ['bail'],
+      ['optional'],
+      ['min', 6, 'length'],
+      ['matches', /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*])(?=.{8,})/]
+    ],
+    validationMessages: {
+      matches:
+        'Password must contain at least one numeric digit, one uppercase and one lowercase letter.'
+    }
+  },
+  {
+    type: 'password',
+    name: 'password2',
+    autocomplete: 'new-password',
+    label: 'Herhaal je nieuw wachtwoord',
+    value: '',
+    validation: 'confirm:password1',
+    validationName: 'Password'
+  }
+```
