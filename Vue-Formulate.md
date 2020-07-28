@@ -145,3 +145,11 @@ In case the confirmation fields are optional, this can be irritating prevention 
     validationName: 'Password'
   }
 ```
+**NOTE: If you are copying data from API response, make sure to provide an empty string as value again**
+```js
+fetchUserProfile().then(response => {
+      this.values = response.data;
+      this.values.password1 = '';
+      this.values.password2 = '';
+    });
+```
