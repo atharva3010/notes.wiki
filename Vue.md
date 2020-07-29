@@ -249,3 +249,8 @@ requireComponent.keys().forEach(fileName => {
   Vue.component(componentName, componentConfig.default || componentConfig);
 });
 ```
+
+## 19. v-click-outside causes issues with custom tailwind material inputs
+
+The material inputs I made for WhyNotEarth (with fly out labels), they wouldn't work when tapped on them. It was due to the v-click-outside applied on a dropdown near those inputs.
+Refer to the original issue [here #278](https://github.com/whynotearth/foodouken.com/issues/278).
