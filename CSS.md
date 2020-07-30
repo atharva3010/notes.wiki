@@ -133,11 +133,11 @@ Having the property `overflow-hidden` fixes the problem.
 
 The <html> element is your only stacking context, so just follow the stacking rules inside a stacking context and you will see that elements are stacked in this order
 
->         The stacking context’s root element (the <html> element in this case)
->         Positioned elements (and their children) with negative z-index values (higher values are stacked in front of lower values; elements with the same value are stacked according to appearance in the HTML)
->         Non-positioned elements (ordered by appearance in the HTML)
->         Positioned elements (and their children) with a z-index value of auto (ordered by appearance in the HTML)
->         Positioned elements (and their children) with positive z-index values (higher values are stacked in front of lower values; elements with the same value are stacked according to appearance in the HTML)
+>         1. The stacking context’s root element (the <html> element in this case)
+>         2. Positioned elements (and their children) with negative z-index values (higher values are stacked in front of lower values; elements with the same value are stacked according to appearance in the HTML)
+>         3. Non-positioned elements (ordered by appearance in the HTML)
+>         4. Positioned elements (and their children) with a z-index value of auto (ordered by appearance in the HTML)
+>         5. Positioned elements (and their children) with positive z-index values (higher values are stacked in front of lower values; elements with the same value are stacked according to appearance in the HTML)
 
 - [ Link to the stackoverflow answer](https://stackoverflow.com/a/42076701)
 - [What No One Told You About Z-Index](https://philipwalton.com/articles/what-no-one-told-you-about-z-index/)
