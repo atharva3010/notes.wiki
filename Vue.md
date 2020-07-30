@@ -254,3 +254,7 @@ requireComponent.keys().forEach(fileName => {
 
 The material inputs I made for WhyNotEarth (with fly out labels), they wouldn't work when tapped on them. It was due to the v-click-outside applied on a dropdown near those inputs.
 Refer to the original issue [here #278](https://github.com/whynotearth/foodouken.com/issues/278).
+
+## 20. Sidebar auto closing
+
+If you have a Sidebar with `router-link`s, triggered via `v-if`, it gets closed upon clicking on a link.
