@@ -257,4 +257,4 @@ Refer to the original issue [here #278](https://github.com/whynotearth/foodouken
 
 ## 20. Sidebar auto closing
 
-If you have a Sidebar with `router-link`s, triggered via `v-if`, it gets closed upon clicking on a link.
+If you have a Sidebar with `router-link`s, triggered via `v-if`, it gets closed upon clicking on a link. Refer to Dewaele code.
