@@ -15,3 +15,5 @@ https://developer.mozilla.org/en-US/docs/Web/Security/Securing_your_site/Turning
 ## 3. Use `type="text"` and `inputmode="number"` instead of using `type="number"`
 
 It [may be preferable to](https://technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/) use a text input rather than a number input for accessibility reasons. You can use the inputmode="numeric" and pattern="[0-9]*" attributes to force a number keypad for mobile users.
+
+## 4. Input type "date" isn't properly supported on iOS Safari and not supported at all on Desktop safari.
