@@ -128,3 +128,20 @@ Having the property `overflow-hidden` fixes the problem.
   @apply my-2;
 }
 ```
+
+## 6. `fixed`, `sticky`, etc. have their own stacking context
+
+The <html> element is your only stacking context, so just follow the stacking rules inside a stacking context and you will see that elements are stacked in this order
+
+>         The stacking context’s root element (the <html> element in this case)
+>         Positioned elements (and their children) with negative z-index values (higher values are stacked in front of lower values; elements with the same value are stacked according to appearance in the HTML)
+>         Non-positioned elements (ordered by appearance in the HTML)
+>         Positioned elements (and their children) with a z-index value of auto (ordered by appearance in the HTML)
+>         Positioned elements (and their children) with positive z-index values (higher values are stacked in front of lower values; elements with the same value are stacked according to appearance in the HTML)
+
+- [ Link to the stackoverflow answer](https://stackoverflow.com/a/42076701)
+- [What No One Told You About Z-Index](https://philipwalton.com/articles/what-no-one-told-you-about-z-index/)
+- [4 reasons your z-index isn’t working (and how to fix it) — Coder Coder](https://www.freecodecamp.org/news/4-reasons-your-z-index-isnt-working-and-how-to-fix-it-coder-coder-6bc05f103e6c/)
+- [Mozilla MDN docs](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Positioning/Understanding_z_index/The_stacking_context?redirectlocale=en-US&redirectslug=Understanding_CSS_z-index%2FThe_stacking_context)
+- [Stacking Changes Coming to position:fixed elements](https://developers.google.com/web/updates/2012/09/Stacking-Changes-Coming-to-position-fixed-elements)
+
