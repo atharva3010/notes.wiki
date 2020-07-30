@@ -272,3 +272,4 @@ The `.exact` modifier allows control of the exact combination of system modifier
 <!-- this will only fire when no system modifiers are pressed -->
 <button v-on:click.exact="onClick">A</button>
 ```
+[Link to the docs.](https://vuejs.org/v2/guide/events.html#exact-Modifier)
