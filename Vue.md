@@ -258,3 +258,17 @@ Refer to the original issue [here #278](https://github.com/whynotearth/foodouken
 ## 20. Sidebar auto closing
 
 If you have a Sidebar with `router-link`s, triggered via `v-if`, it gets closed upon clicking on a link. Refer to Dewaele code.
+
+## 21. `.exact` Modifier
+
+The `.exact` modifier allows control of the exact combination of system modifiers needed to trigger an event.
+```html
+<!-- this will fire even if Alt or Shift is also pressed -->
+<button v-on:click.ctrl="onClick">A</button>
+
+<!-- this will only fire when Ctrl and no other keys are pressed -->
+<button v-on:click.ctrl.exact="onCtrlClick">A</button>
+
+<!-- this will only fire when no system modifiers are pressed -->
+<button v-on:click.exact="onClick">A</button>
+```
