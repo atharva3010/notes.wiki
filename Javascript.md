@@ -147,3 +147,8 @@ The full article can be found [here](https://medium.com/dev-channel/javascript-l
 ## 9. Gitlab FE Development Guide
 
 https://docs.gitlab.com/ee/development/fe_guide/
+
+## 10. `Promise.all()`
+
+By default, javascript executes in serial. To await multiple resources in parallel, you can await on `Promise.all()`:
+Read the answers [here on StackOverflow](https://stackoverflow.com/questions/35612428/call-async-await-functions-in-parallel).
