@@ -145,3 +145,7 @@ The <html> element is your only stacking context, so just follow the stacking ru
 - [Mozilla MDN docs](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Positioning/Understanding_z_index/The_stacking_context?redirectlocale=en-US&redirectslug=Understanding_CSS_z-index%2FThe_stacking_context)
 - [Stacking Changes Coming to position:fixed elements](https://developers.google.com/web/updates/2012/09/Stacking-Changes-Coming-to-position-fixed-elements)
 
+## 7. To lock images to a fixed aspect ratio
+
+https://tailwindcss.com/course/locking-images-to-a-fixed-aspect-ratio/#app
+https://www.w3schools.com/howto/howto_css_aspect_ratio.asp
