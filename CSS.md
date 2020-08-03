@@ -147,5 +147,5 @@ The <html> element is your only stacking context, so just follow the stacking ru
 
 ## 7. To lock images to a fixed aspect ratio
 
-https://tailwindcss.com/course/locking-images-to-a-fixed-aspect-ratio/#app
-https://www.w3schools.com/howto/howto_css_aspect_ratio.asp
+- https://tailwindcss.com/course/locking-images-to-a-fixed-aspect-ratio/#app
+- https://www.w3schools.com/howto/howto_css_aspect_ratio.asp
