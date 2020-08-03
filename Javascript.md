@@ -152,3 +152,7 @@ https://docs.gitlab.com/ee/development/fe_guide/
 
 By default, javascript executes in serial. To await multiple resources in parallel, you can await on `Promise.all()`:
 Read the answers [here on StackOverflow](https://stackoverflow.com/questions/35612428/call-async-await-functions-in-parallel).
+
+## 11. Why let is not hoisted.
+
+Unlike other variable types, let doesn't get hoisted and [this article](https://dmitripavlutin.com/variables-lifecycle-and-why-let-is-not-hoisted/) sums up well.
