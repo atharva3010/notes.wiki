@@ -17,3 +17,10 @@ https://developer.mozilla.org/en-US/docs/Web/Security/Securing_your_site/Turning
 It [may be preferable to](https://technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/) use a text input rather than a number input for accessibility reasons. You can use the inputmode="numeric" and pattern="[0-9]*" attributes to force a number keypad for mobile users.
 
 ## 4. Input type "date" isn't properly supported on iOS Safari and not supported at all on Desktop safari.
+
+## 5. To force a download, use the download attribute
+
+```html
+<a href="/images/myw3schoolsimage.jpg" download>
+```
+To read more, visit [here](https://www.w3schools.com/tags/att_a_download.asp).
