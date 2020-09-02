@@ -156,3 +156,5 @@ Read the answers [here on StackOverflow](https://stackoverflow.com/questions/356
 ## 11. Why let is not hoisted.
 
 Unlike other variable types, let doesn't get hoisted and [this article](https://dmitripavlutin.com/variables-lifecycle-and-why-let-is-not-hoisted/) sums up well.
+
+## 12. Normal javascript isn't reactive, we need to use getters to watch for changes
