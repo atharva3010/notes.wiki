@@ -158,3 +158,5 @@ Read the answers [here on StackOverflow](https://stackoverflow.com/questions/356
 Unlike other variable types, let doesn't get hoisted and [this article](https://dmitripavlutin.com/variables-lifecycle-and-why-let-is-not-hoisted/) sums up well.
 
 ## 12. Normal javascript isn't reactive, we need to use getters to watch for changes
+
+## 13. Functions declared using the `function` keyword get hoisted, while arrow functions don’t get hoisted.
