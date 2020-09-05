@@ -43,8 +43,8 @@ Note: Custom attributes prefixed with "data-" will be completely ignored by the 
 
 ## 7. `<pre>` tag
 
-The <pre> tag defines preformatted text.
+The `<pre>` tag defines preformatted text.
 
-Text in a <pre> element is displayed in a fixed-width font, and the text preserves both spaces and line breaks. The text will be displayed exactly as written in the HTML source code.
+Text in a `<pre>` element is displayed in a fixed-width font, and the text preserves both spaces and line breaks. The text will be displayed exactly as written in the HTML source code.
 
 [Read more](https://www.w3schools.com/tags/tag_pre.asp)
