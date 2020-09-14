@@ -273,3 +273,6 @@ The `.exact` modifier allows control of the exact combination of system modifier
 <button v-on:click.exact="onClick">A</button>
 ```
 [Link to the docs.](https://vuejs.org/v2/guide/events.html#exact-Modifier)
+
+## 22. Facing slower dev builds? App crashes and nightmares?
+Check your tailwind config. Enabling all the variants blows up the css in dev mode and compilation will take forever.
