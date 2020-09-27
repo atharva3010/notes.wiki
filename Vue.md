@@ -276,3 +276,13 @@ The `.exact` modifier allows control of the exact combination of system modifier
 
 ## 22. Facing slower dev builds? App crashes and nightmares?
 Check your tailwind config. Enabling all the variants blows up the css in dev mode and compilation will take forever.
+
+## 23. `@click.prevent`
+It cancels the event if it is cancelable, meaning that the default action that belongs to the event will not occur.
+
+## 34. `@click.self`
+```html
+<!-- only trigger handler if event.target is the element itself -->
+<!-- i.e. not from a child element -->
+<div v-on:click.self="doThat">...</div>
+```
