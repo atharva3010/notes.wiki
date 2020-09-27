@@ -279,6 +279,7 @@ Check your tailwind config. Enabling all the variants blows up the css in dev mo
 
 ## 23. `@click.prevent`
 It cancels the event if it is cancelable, meaning that the default action that belongs to the event will not occur.
+Read more [here](https://vuejs.org/v2/guide/events.html#Event-Modifiers).
 
 ## 34. `@click.self`
 ```html
