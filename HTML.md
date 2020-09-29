@@ -12,6 +12,8 @@ This is a hint, which browsers are not required to comply with. However modern b
 
 https://developer.mozilla.org/en-US/docs/Web/Security/Securing_your_site/Turning_off_form_autocompletion
 
+### NOTE: To prevent LastPass autocomplete button from showing up, use the attribute: `data-lpignore="true"`.
+
 ## 3. Use `type="text"` and `inputmode="number"` instead of using `type="number"`
 
 It [may be preferable to](https://technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/) use a text input rather than a number input for accessibility reasons. You can use the inputmode="numeric" and pattern="[0-9]*" attributes to force a number keypad for mobile users.
