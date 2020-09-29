@@ -12,7 +12,7 @@ This is a hint, which browsers are not required to comply with. However modern b
 
 https://developer.mozilla.org/en-US/docs/Web/Security/Securing_your_site/Turning_off_form_autocompletion
 
-### NOTE: To prevent LastPass autocomplete button from showing up, use the attribute: `data-lpignore="true"`.
+#### NOTE: To prevent LastPass autocomplete button from showing up, use the attribute: `data-lpignore="true"`.
 
 ## 3. Use `type="text"` and `inputmode="number"` instead of using `type="number"`
 
