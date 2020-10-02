@@ -160,3 +160,19 @@ Unlike other variable types, let doesn't get hoisted and [this article](https://
 ## 12. Normal javascript isn't reactive, we need to use getters to watch for changes
 
 ## 13. Functions declared using the `function` keyword get hoisted, while arrow functions don’t get hoisted.
+
+## 14. `null` is also an object in Javascript
+
+## 15. To append items to the top of the array/front of the array
+
+We can use the `unshift()` method to add items to the front of the array.
+```js
+var name = [ "john" ];
+name.unshift( "charlie" );
+name.unshift( "joseph", "Jane" );
+console.log(name);
+```
+The output is shown below:
+```js
+[" joseph "," Jane ", " charlie ", " john "]
+```
