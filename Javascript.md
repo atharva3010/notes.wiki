@@ -176,3 +176,5 @@ The output is shown below:
 ```js
 [" joseph "," Jane ", " charlie ", " john "]
 ```
+
+#### NOTE: `array.shift()` removes the first element of the array.
