@@ -50,3 +50,9 @@ The `<pre>` tag defines preformatted text.
 Text in a `<pre>` element is displayed in a fixed-width font, and the text preserves both spaces and line breaks. The text will be displayed exactly as written in the HTML source code.
 
 [Read more](https://www.w3schools.com/tags/tag_pre.asp)
+
+## 8. Autocomplete OTP
+
+When dealing with SMS validation code form, don't forget to add the autocomplete attribute with the value "one-time-code". 
+
+It allows iOS to autofill the input with the incoming SMS 📩
