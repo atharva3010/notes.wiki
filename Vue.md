@@ -287,3 +287,32 @@ Read more [here](https://vuejs.org/v2/guide/events.html#Event-Modifiers).
 <!-- i.e. not from a child element -->
 <div v-on:click.self="doThat">...</div>
 ```
+
+## 35. Use `{ root: true }` when you want to dispatch an action of another module within an action of other module.
+```js
+  let lang = payload?.lang || getters.getUserLocale,
+      formName = payload?.formName;
+
+    if (lang) setI18nLanguage(lang, formName);
+    else {
+      return new Promise((resolve, reject) => {
+        dispatch('fetchProfile')
+          .then(response => {
+            lang = response.data.language;
+            setI18nLanguage(lang, formName);
+            resolve(response);
+          })
+          .catch(error => {
+            let overlayPayload = {
+              model: {
+                title: 'Failed to fetch profile data',
+                message: error.message
+              }
+            };
+            dispatch('overlay/triggerOverlay', overlayPayload, { root: true });
+            reject(error);
+          });
+      });
+    }
+  }
+```
