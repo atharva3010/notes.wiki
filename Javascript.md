@@ -178,3 +178,37 @@ The output is shown below:
 ```
 
 #### NOTE: `array.shift()` removes the first element of the array.
+
+## 16. Default and named exports both from the same module
+
+ES6 module syntax allows for a single default export and any number of named exports. In fact, you can have both named exports and a default export in the same module.
+
+Here is an example:
+
+```js
+// src/animals.js
+export default function() {
+  console.log('We are all animals!');
+}
+
+export function cat() {
+  console.log('Meeeow!');
+}
+
+export function dog() {
+  console.log('Rufff!');
+}
+```
+
+In this case, you could import the default and named exports like so:
+
+```js
+// src/index.js
+import animals, { cat, dog } from './animals.js';
+
+animals(); // "We are all animals!"
+cat();     // "Meeeow!"
+dog();     // "Rufff!"
+```
+
+[Read more](https://2ality.com/2014/09/es6-modules-final.html)
