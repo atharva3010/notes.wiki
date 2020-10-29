@@ -153,3 +153,13 @@ fetchUserProfile().then(response => {
       this.values.password2 = '';
     });
 ```
+
+## 8. `resetValidation` only hides the errors, it does not clear them.
+
+## 9. Check if form has errors using the `@validation` event.
+
+## 10. Use `@submit-raw` event to get the payload and show errors even in case of validation errors.
+
+## 11. Plugin to swap the validation name that gets shown.
+
+## 12.`performValidation()`
