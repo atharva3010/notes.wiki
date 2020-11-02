@@ -333,3 +333,7 @@ Vue.component('blog-post', {
 ```
 
 Again, if you’re using string templates, this limitation does not apply.
+
+## 37. `v-model.number` causes issues when entering values like `12.05` i.e decimals starting with a `0` in an html number input.
+
+Using plain v-model is suggested.
