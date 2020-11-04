@@ -212,3 +212,19 @@ dog();     // "Rufff!"
 ```
 
 [Read more](https://2ality.com/2014/09/es6-modules-final.html)
+
+## 16. Awaiting `setInterval`
+
+```
+async function waitUntil(condition) {
+  return await new Promise(resolve => {
+    const interval = setInterval(() => {
+      if (condition) {
+        resolve('foo');
+        clearInterval(interval);
+      };
+    }, 1000);
+  });
+}
+```
+Read more [here](https://stackoverflow.com/a/56469184)
