@@ -215,7 +215,7 @@ dog();     // "Rufff!"
 
 ## 16. Awaiting `setInterval`
 
-```
+```js
 async function waitUntil(condition) {
   return await new Promise(resolve => {
     const interval = setInterval(() => {
