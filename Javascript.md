@@ -254,26 +254,5 @@ async submitBid({ state, commit }, payload) {
 
       await addPropertyBuyers(bidId, buyer);
     }
-
-    await finalizePropertyBid(bidId);
-
-    bidStatusResponse = await checkPropertyBidStatus(bidId);
-    commit('CHANGE_PROPERTY_BID_STATUS', bidStatusResponse.data.status);
-
-    await new Promise((resolve, reject) => {
-      const bidStatusTimer = setInterval(() => {
-        checkPropertyBidStatus(bidId)
-          .then(response => {
-            commit('CHANGE_PROPERTY_BID_STATUS', response.data.status);
-            if (response.data.status === 4) {
-              clearInterval(bidStatusTimer);
-              resolve(response);
-            }
-          })
-          .catch(error => {
-            reject(error);
-          });
-      }, 5000);
-    });
   }
 ```
