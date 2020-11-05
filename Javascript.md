@@ -228,3 +228,52 @@ async function waitUntil(condition) {
 }
 ```
 Read more [here](https://stackoverflow.com/a/56469184)
+
+## 17. Deep cloning of an array of objects
+Deep cloning is required to make sure that we don't modify the original objects when doing manipulations before sending the data over to the api.
+```js
+async submitBid({ state, commit }, payload) {
+    let bid = {
+        ...payload,
+        ...state.propertyConditions
+      },
+      // Need to clone this deeply in order to not affect the main form data in case an error is present and user needs to edit stuff, ex: city data
+      buyers = JSON.parse(JSON.stringify(state.propertyBuyers)),
+      bidId = null,
+      bidStatusResponse = null;
+
+    const response = await createPropertyBid(bid);
+    bidId = response.data.id;
+
+    for (let index = 0; index < buyers.length; index++) {
+      const buyer = buyers[index];
+
+      delete buyer.required_toggle;
+      buyer.city = buyer.city.id;
+      if (buyer.company_city) buyer.company_city = buyer.company_city.id;
+
+      await addPropertyBuyers(bidId, buyer);
+    }
+
+    await finalizePropertyBid(bidId);
+
+    bidStatusResponse = await checkPropertyBidStatus(bidId);
+    commit('CHANGE_PROPERTY_BID_STATUS', bidStatusResponse.data.status);
+
+    await new Promise((resolve, reject) => {
+      const bidStatusTimer = setInterval(() => {
+        checkPropertyBidStatus(bidId)
+          .then(response => {
+            commit('CHANGE_PROPERTY_BID_STATUS', response.data.status);
+            if (response.data.status === 4) {
+              clearInterval(bidStatusTimer);
+              resolve(response);
+            }
+          })
+          .catch(error => {
+            reject(error);
+          });
+      }, 5000);
+    });
+  }
+```
