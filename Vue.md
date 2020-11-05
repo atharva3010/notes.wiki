@@ -339,3 +339,12 @@ Again, if you’re using string templates, this limitation does not apply.
 Using plain v-model is suggested.
 
 ## 38. handleClickOutside using addEventListener
+
+## 39. Change router tag
+Sometimes we want `<router-link>` to render as another tag, e.g `<li>`. Then we can use tag prop to specify which tag to render to, and it will still listen to click events for navigation.
+```html
+<router-link to="/foo" tag="li">foo</router-link>
+<!-- renders as -->
+<li>foo</li>
+```
+[Read more](https://router.vuejs.org/api/#tag)
