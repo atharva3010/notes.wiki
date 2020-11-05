@@ -149,3 +149,18 @@ The <html> element is your only stacking context, so just follow the stacking ru
 
 - https://tailwindcss.com/course/locking-images-to-a-fixed-aspect-ratio/#app
 - https://www.w3schools.com/howto/howto_css_aspect_ratio.asp
+
+## 8. Tailwind CSS has it's screen breakpoints that can be used in css like this:
+
+```css
+<style scoped>
+h1 {
+  font-size: 150px;
+}
+@screen md {
+  h1 {
+    font-size: 300px;
+  }
+}
+</style>
+```
