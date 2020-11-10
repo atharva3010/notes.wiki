@@ -348,3 +348,19 @@ Sometimes we want `<router-link>` to render as another tag, e.g `<li>`. Then we 
 <li>foo</li>
 ```
 [Read more](https://router.vuejs.org/api/#tag)
+
+## 40. webpackBundleAnalyser
+
+```
+yarn add -D webpack-bundle-analyser
+```
+```js
+const BundleAnalyzerPlugin = require('webpack-bundle-analyzer')
+  .BundleAnalyzerPlugin;
+
+module.exports = {
+  configureWebpack: {
+    plugins: [new BundleAnalyzerPlugin()]
+  }
+};
+```
