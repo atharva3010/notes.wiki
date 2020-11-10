@@ -367,7 +367,6 @@ module.exports = {
 ## 41. webpack chunk splitting
 ```js
 configureWebpack: {
-    plugins: [new BundleAnalyzerPlugin()],
     optimization: {
       splitChunks: {
         minSize: 10000,
