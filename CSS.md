@@ -164,3 +164,8 @@ h1 {
 }
 </style>
 ```
+
+## 9. Account for any border and padding in the values you specify for an element's width and height.
+
+`box-sizing: border-box;` tells the browser to account for any border and padding in the values you specify for an element's width and height. If you set an element's width to 100 pixels, that 100 pixels will include any border or padding you added, and the content box will shrink to absorb that extra width. This typically makes it much easier to size elements.
+[Read more](https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing)
