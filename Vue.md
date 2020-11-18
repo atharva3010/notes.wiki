@@ -388,3 +388,4 @@ See example code [here](https://github.com/vuejs/vue-router/blob/dev/examples/ro
 ## 44. `router-link` or `a` tags in general do not obey full width/height rules
 
 Use `display: inline-block` to solve this problem.
+[Stackoverflow question](https://stackoverflow.com/questions/18585069/why-anchor-tag-does-not-take-height-and-width-of-its-containing-element).
