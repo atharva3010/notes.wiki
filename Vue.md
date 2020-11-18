@@ -377,3 +377,10 @@ configureWebpack: {
 ```
 ## 42. PWA Configuration
 [Read here](https://github.com/vuejs/vue-cli/tree/dev/packages/%40vue/cli-plugin-pwa#configuration)
+
+## 43. Vue Router Advanced Matching Patterns
+
+> `vue-router` uses path-to-regexp as its path matching engine, so it supports many advanced matching patterns such as optional dynamic segments, zero or more / one or more requirements, and even custom regex patterns. Check out its documentation for these advanced patterns, and this example of using them in `vue-router`.
+[read more here](https://router.vuejs.org/guide/essentials/dynamic-matching.html#advanced-matching-patterns)
+
+See example code [here](https://github.com/vuejs/vue-router/blob/dev/examples/route-matching/app.js)
