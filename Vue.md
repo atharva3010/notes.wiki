@@ -384,3 +384,7 @@ configureWebpack: {
 [read more here](https://router.vuejs.org/guide/essentials/dynamic-matching.html#advanced-matching-patterns)
 
 See example code [here](https://github.com/vuejs/vue-router/blob/dev/examples/route-matching/app.js)
+
+## 44. `router-link` or `a` tags in general do not obey full width/height rules
+
+Use `display: inline-block` to solve this problem.
