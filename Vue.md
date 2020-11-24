@@ -389,3 +389,51 @@ See example code [here](https://github.com/vuejs/vue-router/blob/dev/examples/ro
 
 Use `display: inline-block` to solve this problem.
 [Stackoverflow question](https://stackoverflow.com/questions/18585069/why-anchor-tag-does-not-take-height-and-width-of-its-containing-element).
+
+## 45. If your property depends on something that will get loaded later during in the application (for eg: a key from api response in the store), it's best to use a computed property than using `data()`
+```js
+// locale will turn up to be undefined in this case.
+data() {
+    return {
+      properties: [
+        // We need to specify the locale param here since the locale param is required, and this is not a child route.
+        {
+          to: {
+            name: 'PropertyDetail',
+            params: { propertyId: 1, locale: this.getUserLocale }
+          },
+          name: 'Property 1'
+        },
+        {
+          to: {
+            name: 'PropertyDetail',
+            params: { propertyId: 2, locale: this.getUserLocale }
+          },
+          name: 'Property 2'
+        }
+      ]
+    };
+  }
+```
+```js
+// locale will work as expected here.
+properties() {
+      return [
+        // We need to specify the locale param here since the locale param is required, and this is not a child route.
+        {
+          to: {
+            name: 'PropertyDetail',
+            params: { propertyId: 1, locale: this.getUserLocale }
+          },
+          name: 'Property 1'
+        },
+        {
+          to: {
+            name: 'PropertyDetail',
+            params: { propertyId: 2, locale: this.getUserLocale }
+          },
+          name: 'Property 2'
+        }
+      ];
+    }
+```
