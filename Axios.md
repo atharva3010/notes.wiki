@@ -38,3 +38,34 @@ update_preview_link({ state }, payload) {
 ```
 
 For further reading, please refer [this](https://github.com/axios/axios#request-config).
+
+## 2. Interceptors
+
+```js
+// axios interceptors
+[httpClient, bidClient].forEach(client => {
+  client.interceptors.response.use(
+    res => res,
+    err => {
+      let status = err.response?.status;
+
+      if (status === 404) {
+        router.push({
+          name: 'Error',
+          params: { status: status, message: 'Page not found' }
+        });
+      } else if (status !== 401) {
+        store.dispatch('snackbar/show', {
+          type: 'error',
+          messageBold: status,
+          message: err.response?.data?.detail || err.message
+        });
+      } else {
+        console.log('User is not authenticated');
+      }
+
+      throw err;
+    }
+  );
+});
+```
