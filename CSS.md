@@ -169,3 +169,94 @@ h1 {
 
 `box-sizing: border-box;` tells the browser to account for any border and padding in the values you specify for an element's width and height. If you set an element's width to 100 pixels, that 100 pixels will include any border or padding you added, and the content box will shrink to absorb that extra width. This typically makes it much easier to size elements.
 [Read more](https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing)
+
+## 10. Defining swapable utility colors in Tailwind (for creating themes)
+
+```js
+// tailwind.config.js
+...
+const {
+  colors,
+  backgroundColor,
+  textColor,
+  borderColor
+} = require('./src/styles/colors');
+
+module.exports = {
+  ...
+  theme: {
+    extend: {
+      ...
+      colors,
+      backgroundColor,
+      textColor,
+      borderColor,
+      ...
+    }
+  },
+  ...
+};
+```
+```js
+// colors.js
+const colors = {
+  'notification-danger': '#FA8C8C',
+  'tg-light-text': '#666666',
+  'gray-e9': '#E9E9E9',
+  'gray-cc': '#CCCCCC',
+  'gray-f9': '#F9F9F9',
+  overlay: 'rgba(0, 0, 0, 0.6)',
+  'notification-success': '#1ED090'
+};
+
+const backgroundColor = {
+  'brand-primary': 'rgb(var(--color-brand-primary) / var(--tw-bg-opacity, 1))',
+  'brand-secondary':
+    'rgb(var(--color-brand-secondary) / var(--tw-bg-opacity, 1))',
+  'brand-third': 'rgb(var(--color-brand-third) / var(--tw-bg-opacity, 1))'
+};
+
+const textColor = {
+  'brand-primary':
+    'rgb(var(--color-brand-primary) / var(--tw-text-opacity, 1))',
+  'brand-secondary':
+    'rgb(var(--color-brand-secondary) / var(--tw-text-opacity, 1))',
+  'brand-third': 'rgb(var(--color-brand-third) / var(--tw-text-opacity, 1))'
+};
+
+const borderColor = {
+  'brand-primary':
+    'rgb(var(--color-brand-primary) / var(--tw-border-opacity, 1))',
+  'brand-secondary':
+    'rgb(var(--color-brand-secondary) / var(--tw-border-opacity, 1))',
+  'brand-third': 'rgb(var(--color-brand-third) / var(--tw-border-opacity, 1))'
+};
+
+module.exports = { colors, backgroundColor, textColor, borderColor };
+```
+```css
+/* themes.css */
+/* When using brand styles, don't use text-opacity, use opacity instead */
+
+.theme-dewaele {
+  --color-brand-primary: 228 42 37;
+  --color-brand-secondary: 228 42 37;
+  --color-brand-third: 31 61 81;
+}
+.theme-turner {
+  --color-brand-primary: 0 173 234;
+  --color-brand-secondary: 0 173 234;
+  --color-brand-third: 31 61 81;
+}
+.theme-vanderbuild {
+  --color-brand-primary: 31 61 81;
+  --color-brand-secondary: 159 153 116;
+  --color-brand-third: 31 61 81;
+}
+.theme-soldandset {
+  --color-brand-primary: 0 173 167;
+  --color-brand-secondary: 234 126 0;
+  --color-brand-third: 31 61 81;
+}
+```
+Then apply the css class corresponding to the theme, at the root of the component/doc.
