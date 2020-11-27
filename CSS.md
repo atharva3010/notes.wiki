@@ -236,7 +236,6 @@ module.exports = { colors, backgroundColor, textColor, borderColor };
 ```
 ```css
 /* themes.css */
-/* When using brand styles, don't use text-opacity, use opacity instead */
 
 .theme-dewaele {
   --color-brand-primary: 228 42 37;
