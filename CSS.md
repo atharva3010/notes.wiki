@@ -259,3 +259,13 @@ module.exports = { colors, backgroundColor, textColor, borderColor };
 }
 ```
 Then apply the css class corresponding to the theme, at the root of the component/doc.
+
+## 11.  You know that annoying thing when you're scrolled to an anchor and the site's sticky header covers it up?
+
+That's fixable in 1 CSS declaration now!
+```css
+.heading {
+  scroll-margin-top: 72px;
+}
+```
+Browser support: Works natively in Chrome, FF, Edge, Opera. Supported in Safari, but with a non-standard property, `scroll-snap-margin-top`
