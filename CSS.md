@@ -269,3 +269,11 @@ That's fixable in 1 CSS declaration now!
 }
 ```
 Browser support: Works natively in Chrome, FF, Edge, Opera. Supported in Safari, but with a non-standard property, `scroll-snap-margin-top`
+
+## 12. Change colour of the cursor
+
+```css
+input {
+  caret-color: red;
+}
+```
