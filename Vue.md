@@ -437,3 +437,79 @@ properties() {
       ];
     }
 ```
+## 46. To make a library available globally to all the packages via webpack, to add proxies and set max event listeners
+```js
+const webpack = require("webpack");
+// const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
+
+const EventEmitter = require('events');
+const emitter = new EventEmitter();
+emitter.setMaxListeners(50);
+
+module.exports = {
+  devServer: {
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8000',
+        headers: {
+          'X-Forwarded-Host': '127.0.0.1:8080'
+        },
+        changeOrigin: true
+      },
+      '/authentication/login': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true
+      },
+
+      // URLs to redirect to legacy Django application
+      '/dashboard': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true
+      },
+      '/profile': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true
+      },
+      '/transaction/': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true
+      },
+      '/reports': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true
+      },
+      '/organization': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true
+      },
+      '/poules': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true
+      },
+      '/commissielijsten/': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true
+      },
+      '/marketing': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true
+      },
+      '/static': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true
+      }
+    }
+  },
+  configureWebpack: {
+    plugins: [
+      // new BundleAnalyzerPlugin(),
+      new webpack.ProvidePlugin({
+        $: 'jquery',
+        jQuery: 'jquery',
+        moment: 'moment'
+      })
+    ]
+  }
+}
+```
+
