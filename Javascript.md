@@ -256,3 +256,15 @@ async submitBid({ state, commit }, payload) {
     }
   }
 ```
+
+18. Intl.NumberFormat
+
+The Intl.NumberFormat object enables language-sensitive(locale based) number formatting.
+```js
+const number = 123456.789;
+
+console.log(new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(number));
+// expected output: "123.456,79 €"
+```
+
+19. 
