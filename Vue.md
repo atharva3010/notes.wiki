@@ -516,3 +516,40 @@ module.exports = {
 ## 47. Vue eslint rules
 
 https://eslint.vuejs.org/rules/
+
+## 48. To create transparent wrappers for child components
+
+We can use `v-on="$listeners"` on the grandchild to allow all the events from the grandchild to be available to the grandparent.
+
+Grandparent:
+```html
+<Calendar
+      v-model="visitDate"
+      :highlighted="highlightedDates"
+      @changed-year="getHighlightedDates"
+    />
+```
+Parent:
+```html
+<template>
+  <DatePicker
+    v-model="date"
+    v-bind="$attrs"
+    name="visitDate"
+    :language="calendarLocale[$i18n.locale]"
+    :inline="true"
+    :full-month-name="true"
+    :monday-first="true"
+    :disabled-dates="disabledDates"
+    v-on="$listeners"
+  >
+    <span slot="prevIntervalBtn">
+      <i class="far fa-chevron-left w-full text-right" />
+    </span>
+    <span slot="nextIntervalBtn">
+      <i class="far fa-chevron-right" />
+    </span>
+  </DatePicker>
+</template>
+```
+Read more [here](https://vuejs.org/v2/api/#vm-listeners).
