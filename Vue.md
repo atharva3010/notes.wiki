@@ -513,6 +513,6 @@ module.exports = {
 }
 ```
 
-#47. Vue eslint rules
+## 47. Vue eslint rules
 
 https://eslint.vuejs.org/rules/
