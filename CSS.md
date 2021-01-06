@@ -277,3 +277,21 @@ input {
   caret-color: red;
 }
 ```
+
+## 13. Multiple Class/ID selectors
+
+Here is the “plain English” of “#header .callout”:
+
+> Select all elements with the class name callout that are decendents of the element with an ID of header.
+
+Here is the “plain English” of “#header.callout”:
+
+> Select the element which has an ID of header and also a class name of callout.
+
+There is a very neat article that sums it up pretty well, read it [here](https://css-tricks.com/multiple-class-id-selectors/).
+
+There are also selectors like `:not()`, which you should [read about here](https://developer.mozilla.org/en-US/docs/Web/CSS/:not).
+
+## 14. The best article to understand about margins, how they collapse, etc.
+
+Read the article [here](https://www.smashingmagazine.com/2019/07/margins-in-css/).
