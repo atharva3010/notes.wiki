@@ -257,7 +257,7 @@ async submitBid({ state, commit }, payload) {
   }
 ```
 
-18. Intl.NumberFormat
+## 18. Intl.NumberFormat
 
 The Intl.NumberFormat object enables language-sensitive(locale based) number formatting.
 ```js
@@ -267,4 +267,35 @@ console.log(new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' 
 // expected output: "123.456,79 €"
 ```
 
-19. 
+## 19. Promises chaining
+
+```js
+new Promise(function(resolve, reject) {
+
+  setTimeout(() => resolve(1), 1000); // (*)
+
+}).then(function(result) { // (**)
+
+  alert(result); // 1
+  return result * 2;
+
+}).then(function(result) { // (***)
+
+  alert(result); // 2
+  return result * 2;
+
+}).then(function(result) {
+
+  alert(result); // 4
+  return result * 2;
+
+});
+```
+Here the flow is:
+
+* The initial promise resolves in 1 second (*),
+* Then the .then handler is called (**).
+* The value that it returns is passed to the next .then handler (***)
+* …and so on.
+
+## 20.
