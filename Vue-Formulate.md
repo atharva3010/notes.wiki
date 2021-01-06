@@ -163,3 +163,31 @@ fetchUserProfile().then(response => {
 ## 11. Plugin to swap the validation name that gets shown.
 
 ## 12.`performValidation()`
+
+## 13. VueFormulate codepen that shows inputs with dropdowns and buttons inside
+
+```html
+<div>
+      <div class="font-medium text-sm mb-1">Donation to United Nations:</div>
+      <div class="relative flex">
+        <FormulateInput
+          type="select"
+          name="currency"
+          :options="{ usd: 'US$', eur: '€', brl: 'R$' }"
+          :outer-class="['absolute text-sm bottom-0 w-20 bg-transparent']"
+          :wrapper-class="['']"
+          :input-class="['border-none bg-transparent focus:shadow-outline']"
+        />
+        <FormulateInput
+          type="text"
+          name="amount_1"
+          placeholder="0.00"
+          :outer-class="['w-full']"
+          :wrapper-class="['flex flex-col']"
+          :input-class="['pl-24']"
+        />
+      </div>
+    </div>
+```
+
+Find the codepen [here](https://codesandbox.io/s/vue-formulate-append-8wspp?file=/src/components/Formulate.vue:623-1318).
