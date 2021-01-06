@@ -553,3 +553,7 @@ Parent:
 </template>
 ```
 Read more [here](https://vuejs.org/v2/api/#vm-listeners).
+
+## 49. Vue stuff
+
+https://gist.github.com/guanzo/6e334b62e6660450eabd112c2bc98350
