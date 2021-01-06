@@ -307,3 +307,15 @@ Await works in normal loops like for, while, etc. Loops like forEach are not pro
 If you use await in a map, map will always return an array of promises. This is because asynchronous functions always return promises.
 
 Read the brilliant article [here](https://zellwk.com/blog/async-await-in-loops/).
+
+## 21. Is it okay to skip a slash before the url query params?
+
+Since HTTP and HTTPS are special schemes, any HTTP or HTTPS URL must satisfy the first of those three options - that is, http: or https: followed by a scheme-relative-special-URL string, which:
+
+> must be "//", followed by a valid host string, optionally followed by ":" and a URL-port string, optionally followed by a path-absolute-URL string.
+
+A path-absolute-URL string is defined to start with a slash, but is explicitly optional in the definition of an absolute-URL string above; thus, it is permissible to go straight from the host to the "?" and query string, and so URLs like http://example.com?query are legal.
+
+Of course, none of this provides a cast-iron guarantee that every web server or HTTP library will accept such URLs, nor that they will treat them as semantically equivalent to a URL that contains the slash. But as far as spec goes, skipping the slash is completely legal.
+
+Read the complete answer [here](https://stackoverflow.com/a/42193734)
