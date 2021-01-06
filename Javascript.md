@@ -298,4 +298,12 @@ Here the flow is:
 * The value that it returns is passed to the next .then handler (***)
 * …and so on.
 
-## 20.
+[Read more](https://javascript.info/promise-chaining)
+
+## 20. Async and Await in loops
+
+Await works in normal loops like for, while, etc. Loops like forEach are not promise-aware. It cannot support async and await. You cannot use await in forEach.
+
+If you use await in a map, map will always return an array of promises. This is because asynchronous functions always return promises.
+
+Read the brilliant article [here](https://zellwk.com/blog/async-await-in-loops/).
