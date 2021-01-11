@@ -191,3 +191,12 @@ fetchUserProfile().then(response => {
 ```
 
 Find the codepen [here](https://codesandbox.io/s/vue-formulate-append-8wspp?file=/src/components/Formulate.vue:623-1318).
+
+## 14. Changing the locale of VueFormulate doesn't re-run the validations
+
+In order for inputs to have their locale automatically changed when setLocale is called, 2 things must be true:
+
+* The input must be nested inside a FormulateForm
+* The the FormulateForm must have a name attribute.
+
+Other than that, no other changes are required in userland.
