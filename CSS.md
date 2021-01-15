@@ -295,3 +295,13 @@ There are also selectors like `:not()`, which you should [read about here](https
 ## 14. The best article to understand about margins, how they collapse, etc.
 
 Read the article [here](https://www.smashingmagazine.com/2019/07/margins-in-css/).
+
+## 15. Place items center, the easy one liner way:
+
+```
+  .ex1 .parent {
+    display: grid;
+    place-items: center;
+  }
+```
+https://codepen.io/una/pen/YzyYbBx
