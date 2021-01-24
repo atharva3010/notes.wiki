@@ -319,3 +319,7 @@ A path-absolute-URL string is defined to start with a slash, but is explicitly o
 Of course, none of this provides a cast-iron guarantee that every web server or HTTP library will accept such URLs, nor that they will treat them as semantically equivalent to a URL that contains the slash. But as far as spec goes, skipping the slash is completely legal.
 
 Read the complete answer [here](https://stackoverflow.com/a/42193734)
+
+## 22. Iterators in depth, ES6
+
+Read the complete article [here](https://hacks.mozilla.org/2015/04/es6-in-depth-iterators-and-the-for-of-loop/).
