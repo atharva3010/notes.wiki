@@ -305,3 +305,7 @@ Read the article [here](https://www.smashingmagazine.com/2019/07/margins-in-css/
   }
 ```
 https://codepen.io/una/pen/YzyYbBx
+
+## 16. Aligning text in select elements on Chrome and Edge:
+
+While `text-align: center` works well in case of firefox, to make it work in case of edge and chrome, we have to use `text-align-last: center`.
