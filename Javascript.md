@@ -323,3 +323,7 @@ Read the complete answer [here](https://stackoverflow.com/a/42193734)
 ## 22. Iterators in depth, ES6
 
 Read the complete article [here](https://hacks.mozilla.org/2015/04/es6-in-depth-iterators-and-the-for-of-loop/).
+
+## 23. JavaScript follows `call-by-sharing` when objects are passed as arguments to a function.
+
+[Read this](https://stackoverflow.com/a/3638034)
