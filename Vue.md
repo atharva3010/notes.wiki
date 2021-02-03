@@ -557,3 +557,7 @@ Read more [here](https://vuejs.org/v2/api/#vm-listeners).
 ## 49. Vue stuff
 
 https://gist.github.com/guanzo/6e334b62e6660450eabd112c2bc98350
+
+## 50. Using `@input` on select input causes issues on Safari
+
+When using `@input` along with v-model on a select input, the select doesn't show the selected option in safari, the default option is shown always. To fix this, use `@change` instead of `@input`.
