@@ -327,3 +327,7 @@ Read the complete article [here](https://hacks.mozilla.org/2015/04/es6-in-depth-
 ## 23. JavaScript follows `call-by-sharing` when objects are passed as arguments to a function.
 
 [Read this](https://stackoverflow.com/a/3638034)
+
+## 24. Fetch data patterns
+
+This repository contains various ways to handle multiple requests, it also proposes the best way to do so. Find the repository [here](https://github.com/karataev/fetch-data-patterns).
