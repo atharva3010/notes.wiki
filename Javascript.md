@@ -348,4 +348,9 @@ The meaning of a computed property is simple: `[fruit]` means that the property 
 
 So, if a visitor enters "apple", bag will become `{apple: 5}`.
 To read more, visit [here](https://javascript.info/object#computed-properties).
-For instance:
+
+## 26. Issues with some date formats on Safari
+
+https://stackoverflow.com/questions/61515967/how-to-convert-a-string-in-yyyy-mm-dd-format-to-a-javascript-date-object-without#comment108818997_61516014
+
+https://stackoverflow.com/questions/2587345/why-does-date-parse-give-incorrect-results
