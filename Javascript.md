@@ -331,3 +331,21 @@ Read the complete article [here](https://hacks.mozilla.org/2015/04/es6-in-depth-
 ## 24. Fetch data patterns
 
 [This article](https://dev.to/karataev/handling-a-lot-of-requests-in-javascript-with-promises-1kbb) explains various ways to handle multiple requests, it also proposes the best way to do so. Find the repository [here](https://github.com/karataev/fetch-data-patterns).
+
+## 25. Computed properties in JavaScript Objects
+
+We can use square brackets in an object literal, when creating an object. That’s called computed properties.
+```
+let fruit = prompt("Which fruit to buy?", "apple");
+
+let bag = {
+  [fruit]: 5, // the name of the property is taken from the variable fruit
+};
+
+alert( bag.apple ); // 5 if fruit="apple"
+```
+The meaning of a computed property is simple: `[fruit]` means that the property name should be taken from fruit.
+
+So, if a visitor enters "apple", bag will become `{apple: 5}`.
+To read more, visit [here](https://javascript.info/object#computed-properties).
+For instance:
