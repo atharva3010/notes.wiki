@@ -335,7 +335,7 @@ Read the complete article [here](https://hacks.mozilla.org/2015/04/es6-in-depth-
 ## 25. Computed properties in JavaScript Objects
 
 We can use square brackets in an object literal, when creating an object. That’s called computed properties.
-```
+```js
 let fruit = prompt("Which fruit to buy?", "apple");
 
 let bag = {
