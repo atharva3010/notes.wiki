@@ -354,3 +354,28 @@ To read more, visit [here](https://javascript.info/object#computed-properties).
 https://stackoverflow.com/questions/61515967/how-to-convert-a-string-in-yyyy-mm-dd-format-to-a-javascript-date-object-without#comment108818997_61516014
 
 https://stackoverflow.com/questions/2587345/why-does-date-parse-give-incorrect-results
+
+## 27. Destructing the parameter object of a function to skip certain arguments at will
+
+```js
+created () {
+    this.fetchOffices({}) // Empty object is necessary to pass since we are destructuring
+  },
+  methods: {
+    fetchOffices ({ url = '/api/office', queries }) {
+      this.isLoading = true
+
+      $.ajax({
+        type: 'GET',
+        url: url,
+        data: queries
+      }).done(data => {
+        this.officeData = data
+        this.isLoading = false
+      }).fail(() => {
+        alert('Er ging iets mis bij het ophalen van de kantoren')
+        this.isloading = false
+      })
+    }
+  }
+```
