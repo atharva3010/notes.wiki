@@ -379,3 +379,47 @@ created () {
     }
   }
 ```
+
+## 28. Always add a return after a callback invocation
+
+```
+router.beforeEach((to, from, next) => {
+  if (!store.state.account.token && to.name !== 'Token') {
+    const token = localStorage.getItem('iam-token')
+    if (token) {
+      // Token has been found in browser localstorage, validate it to make sure it's active
+      store.commit('account/storeToken', token)
+
+      return $.ajax({
+        type: 'GET',
+        url: '/api/auth-account'
+      }).done(function (data) {
+        store.commit('account/setCurrentUser', data)
+        $.ajaxSetup({
+          headers: {
+            Authorization: 'Token ' + token
+          }
+        })
+
+        return next()
+      }).fail(function (jqXhr) {
+        if (jqXhr.status < 500) {
+          // If we receive a 500 status we assume the IAM servers are (temporarily) unreachable. Don't redirect to
+          // the login page but let the Controller display the 'IAM not reachable' message.
+          window.location = '/authentication/login'
+          return next(false)
+        }
+      })
+    } else {
+      // No token in the store and no token in the browser localstorage
+      window.location = '/authentication/login'
+      return next(false)
+    }
+  } else {
+    return next()
+  }
+})
+```
+
+To read more, https://stackoverflow.com/questions/55714808/how-to-make-nextfalse-in-beforerouteenter-prevent-vue-router-from-navigating-t#comment98115917_55714808
+https://eslint.org/docs/rules/callback-return
