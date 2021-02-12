@@ -421,5 +421,4 @@ router.beforeEach((to, from, next) => {
 })
 ```
 
-To read more, https://stackoverflow.com/questions/55714808/how-to-make-nextfalse-in-beforerouteenter-prevent-vue-router-from-navigating-t#comment98115917_55714808
-https://eslint.org/docs/rules/callback-return
+To read more, [this](https://stackoverflow.com/questions/55714808/how-to-make-nextfalse-in-beforerouteenter-prevent-vue-router-from-navigating-t#comment98115917_55714808) and [this](https://eslint.org/docs/rules/callback-return)
