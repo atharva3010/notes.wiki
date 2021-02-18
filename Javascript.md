@@ -422,3 +422,25 @@ router.beforeEach((to, from, next) => {
 ```
 
 To read more, [this](https://stackoverflow.com/questions/55714808/how-to-make-nextfalse-in-beforerouteenter-prevent-vue-router-from-navigating-t#comment98115917_55714808) and [this](https://eslint.org/docs/rules/callback-return)
+
+## 29. Nullish Coalescing Operator
+
+A very common task in development handle with Falsy values, because sometimes the values we need are evaluated like false but we need to distinguish null and undefined for the rest, This case typically applies getting a default value. [Reference babel](https://babeljs.io/docs/en/babel-plugin-proposal-nullish-coalescing-operator)
+
+To follow the next example I recommend watch my [test file](https://github.com/dezkareid/posts-resources/blob/master/experimental-features-js/__test__/nullish-coalescing-operator.test.js)
+
+Example: Create a function to get the role of user and role property can be: null, undefined or empty.
+The function looks like this
+https://miro.medium.com/max/1356/0*UoFWD-J0ZyVVn_9J
+
+In this case empty string is a valid value, but is a falsy value so we get a wrong result
+
+Solving this problem using typeof
+https://miro.medium.com/max/1400/0*mEU-EiIuGAAV2Tam
+
+We need to check the value of user.role and if is not null or undefined we can return the value in other way returns a default value
+
+Solving this problem using Nullish Coalescing Operator
+https://miro.medium.com/max/1400/0*7XqKi2Oa8q4hktVk
+
+We just add the operator and that’s all
