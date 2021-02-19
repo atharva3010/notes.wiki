@@ -56,3 +56,36 @@ Text in a `<pre>` element is displayed in a fixed-width font, and the text prese
 When dealing with SMS validation code form, don't forget to add the autocomplete attribute with the value "one-time-code". 
 
 It allows iOS to autofill the input with the incoming SMS 📩
+
+## 9. Input `onBlur` event doesn't fire if you made a custom input and set `display:none` on it
+
+A proper way to solve that issue is to make the input transparent and put it behind the custom made element.
+
+```
+<template>
+  <div :data-type="context.type" :class="context.classes.element">
+    <!-- Toggle Button -->
+    <label :for="context.id" class="cursor-pointer">
+      <!-- toggle -->
+      <div class="relative">
+        <!-- input -->
+        <input
+          v-model="context.model"
+          type="checkbox"
+          v-bind="context.attributes"
+          class="toggle__line absolute rounded-full border-none cursor-pointer"
+          @blur="context.blurHandler"
+        />
+        <!-- line -->
+        <div
+          class="toggle__line bg-gray-cc border-2 border-gray-cc rounded-full"
+        />
+        <!-- dot -->
+        <div
+          class="toggle__dot border-0.5 border-black border-opacity-25 absolute w-7 h-7 my-auto bg-white rounded-full inset-y-0"
+        />
+      </div>
+    </label>
+  </div>
+</template>
+```
