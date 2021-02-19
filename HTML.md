@@ -61,7 +61,7 @@ It allows iOS to autofill the input with the incoming SMS 📩
 
 A proper way to solve that issue is to make the input transparent and put it behind the custom made element.
 
-```
+```html
 <template>
   <div :data-type="context.type" :class="context.classes.element">
     <!-- Toggle Button -->
