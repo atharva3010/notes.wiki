@@ -309,3 +309,7 @@ https://codepen.io/una/pen/YzyYbBx
 ## 16. Aligning text in select elements on Chrome and Edge:
 
 While `text-align: center` works well in case of firefox, to make it work in case of edge and chrome, we have to use `text-align-last: center`.
+
+## 17. When styling buttons using tailwind, use a combination of `active:` and `hover:` utilities to make rippl-y buttons.
+
+eg: `px-6 text-white tg-mobile-button md:tg-desktop-button bg-brand-primary hover:bg-opacity-84 active:bg-opacity-100 shadow-lg`
