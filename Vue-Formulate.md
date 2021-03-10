@@ -200,3 +200,5 @@ In order for inputs to have their locale automatically changed when setLocale is
 * The the FormulateForm must have a name attribute.
 
 Other than that, no other changes are required in userland.
+
+UPDATE: Re-runs validation on any named FormulateForms when setLocale is called to change the language of the messages.
