@@ -313,6 +313,6 @@ While `text-align: center` works well in case of firefox, to make it work in cas
 ## 17. When styling buttons using tailwind, use a combination of `active:` and `hover:` utilities to make rippl-y buttons.
 
 eg: 
-```css
-px-6 text-white tg-mobile-button md:tg-desktop-button bg-brand-primary hover:bg-opacity-84 active:bg-opacity-100 shadow-lg
+```html
+class="px-6 text-white tg-mobile-button md:tg-desktop-button bg-brand-primary hover:bg-opacity-84 active:bg-opacity-100 shadow-lg"
 ```
