@@ -202,3 +202,7 @@ In order for inputs to have their locale automatically changed when setLocale is
 Other than that, no other changes are required in userland.
 
 UPDATE: Re-runs validation on any named FormulateForms when setLocale is called to change the language of the messages.
+
+## 15. By default, `required` validates whitespace too in case of text inputs.
+
+Use `required:trim` for desired results.
