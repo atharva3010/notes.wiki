@@ -316,3 +316,6 @@ eg:
 ```html
 class="px-6 text-white tg-mobile-button md:tg-desktop-button bg-brand-primary hover:bg-opacity-84 active:bg-opacity-100 shadow-lg"
 ```
+
+## 18. CSS Safe areas
+https://serversideup.net/using-tailwindcss-to-design-your-mobile-app/
