@@ -319,3 +319,6 @@ class="px-6 text-white tg-mobile-button md:tg-desktop-button bg-brand-primary ho
 
 ## 18. CSS Safe areas
 https://serversideup.net/using-tailwindcss-to-design-your-mobile-app/
+
+## 19. Fighting the space between inline-block elements
+https://css-tricks.com/fighting-the-space-between-inline-block-elements/
