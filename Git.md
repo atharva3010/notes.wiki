@@ -10,3 +10,35 @@ git push --force
 ```
 
 NOTE: This is a really dangerous command with no way to get back the lost commits, however this does reset the branch to the state it was at the time of the selected commit. Use with caution.
+
+## 2. To update local branches after someone else rebased
+15
+
+I develop concurrently on two virtual machines, for configuration purposes. As a result, I frequently rebase on one machine and need the changes to appear on the other without difficulty.
+
+Suppose my branch is named `feature/my-feature-branch`. After finishing the rebase on the first VM, I do a git fetch on the second. The following message appears:
+```
+$ git status
+On branch feature/my-feature-branch
+Your branch and 'origin/feature/my-feature-branch' have diverged,
+and have 21 and 24 different commits each, respectively.
+  (use "git pull" to merge the remote branch into yours)
+```
+Well, don't do a git pull, because then you end up with a meaningless merge commit after quite a bit of fussing.
+
+Instead, run
+```
+git rebase -i origin/feature/my-feature-branch
+```
+Once the text editor pops up, delete all commits, and replace it with the following (this makes it so the rebase completes without any commits being kept).
+```
+exec echo test
+```
+If you do have commits that need to be kept, then those can be applied here. In either case, the rebase will complete, and now both machines are in sync again, as evidenced by:
+```
+$ git pull
+Already up-to-date.
+$ git push
+Everything up-to-date
+```
+https://stackoverflow.com/a/51071376
