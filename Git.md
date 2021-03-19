@@ -12,7 +12,6 @@ git push --force
 NOTE: This is a really dangerous command with no way to get back the lost commits, however this does reset the branch to the state it was at the time of the selected commit. Use with caution.
 
 ## 2. To update local branches after someone else rebased
-15
 
 I develop concurrently on two virtual machines, for configuration purposes. As a result, I frequently rebase on one machine and need the changes to appear on the other without difficulty.
 
