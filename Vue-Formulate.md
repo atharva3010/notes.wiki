@@ -163,6 +163,8 @@ fetchUserProfile().then(response => {
 ## 11. Plugin to swap the validation name that gets shown.
 
 ## 12.`performValidation()`
+To perform validation on a specific input or form that has a `ref` on it.
+Eg: `this.$refs.daysInput.performValidation();`
 
 ## 13. VueFormulate codepen that shows inputs with dropdowns and buttons inside
 
