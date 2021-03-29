@@ -161,6 +161,7 @@ fetchUserProfile().then(response => {
 ## 10. Use `@submit-raw` event to get the payload and show errors even in case of validation errors.
 
 ## 11. Plugin to swap the validation name that gets shown.
+Can just use `validationNameStrategy` option in the vue formulate config.
 
 ## 12.`performValidation()`
 To perform validation on a specific input or form that has a `ref` on it.
