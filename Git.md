@@ -41,3 +41,8 @@ $ git push
 Everything up-to-date
 ```
 https://stackoverflow.com/a/51071376
+
+## 3. To update the local list of remote branches:
+```
+git remote update origin --prune
+```
