@@ -46,3 +46,6 @@ https://stackoverflow.com/a/51071376
 ```
 git remote update origin --prune
 ```
+
+## 4. Git workflows:
+https://blog.programster.org/git-workflows
