@@ -444,3 +444,7 @@ Solving this problem using Nullish Coalescing Operator
 https://miro.medium.com/max/1400/0*7XqKi2Oa8q4hktVk
 
 We just add the operator and that’s all
+
+## 30. To check if a property exists in an object
+
+Use `Object.hasOwnProperty.call(obj, prop)`, reason why is explained [here](https://stackoverflow.com/a/12017703)
