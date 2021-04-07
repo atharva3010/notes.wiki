@@ -561,3 +561,15 @@ https://gist.github.com/guanzo/6e334b62e6660450eabd112c2bc98350
 ## 50. Using `@input` on select input causes issues on Safari
 
 When using `@input` along with v-model on a select input, the select doesn't show the selected option in safari, the default option is shown always. To fix this, use `@change` instead of `@input`.
+
+## 51. [Vuex] Trigger actions in one module from other namespaced module
+```
+dispatch(
+  'snackbar/show',
+  {
+     type: 'success',
+     message: i18n.t('bid_snackbar_success')
+  },
+  { root: true }
+);
+```
