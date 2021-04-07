@@ -563,7 +563,7 @@ https://gist.github.com/guanzo/6e334b62e6660450eabd112c2bc98350
 When using `@input` along with v-model on a select input, the select doesn't show the selected option in safari, the default option is shown always. To fix this, use `@change` instead of `@input`.
 
 ## 51. [Vuex] Trigger actions in one module from other namespaced module
-```
+```js
 dispatch(
   'snackbar/show',
   {
@@ -573,3 +573,4 @@ dispatch(
   { root: true }
 );
 ```
+Read it in the docs, [here](https://vuex.vuejs.org/guide/modules.html#accessing-global-assets-in-namespaced-modules).
