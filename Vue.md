@@ -574,3 +574,7 @@ dispatch(
 );
 ```
 Read it in the docs, [here](https://vuex.vuejs.org/guide/modules.html#accessing-global-assets-in-namespaced-modules).
+
+## 52. Do not use optional chaining in Vue templates.
+
+Do not use optional chaining in vue’s template, you can run into syntax errors thrown by Webpack since Vue 2 doesn’t support optional chaining in templates, for more info, refer to this [issue](https://github.com/vuejs/vue/issues/11088).
