@@ -69,3 +69,63 @@ For further reading, please refer [this](https://github.com/axios/axios#request-
   );
 });
 ```
+
+## 3. JWT access and refresh using `axios-auth-refresh` package
+
+```
+/* eslint-disable no-console */
+import axios from 'axios'
+import store from '@/store'
+import createAuthRefreshInterceptor from 'axios-auth-refresh'
+
+// httpClient for user related authenticated routes
+export const httpClient = axios.create()
+
+export function httpClientSetToken (payload) {
+  httpClient.defaults.headers.common.Authorization = `Token ${payload}`
+}
+export function httpClientRemoveToken () {
+  delete httpClient.defaults.headers.common.Authorization
+}
+
+// calendarClient for calendar service
+export const calendarClient = axios.create({
+  baseURL: process.env.VUE_APP_CALENDAR_API_URL
+})
+
+export function calendarClientSetJWT (payload) {
+  calendarClient.defaults.headers.common.Authorization = `Bearer ${payload}`
+}
+export function calendarClientRemoveJWT () {
+  delete calendarClient.defaults.headers.common.Authorization
+}
+
+export function JWTRefresh () {
+  return httpClient.post(
+    '/api/token/refresh',
+    {
+      refresh: localStorage.getItem('iam-refresh')
+    },
+    { skipAuthRefresh: true }
+  )
+}
+
+// Function that will be called to refresh JWT authorization
+const refreshJWTLogic = () =>
+  JWTRefresh()
+    .then(response => {
+      const access = response.data.access
+      localStorage.setItem('iam-access', access)
+      calendarClientSetJWT(access)
+      return Promise.resolve()
+    })
+    .catch(() => {
+      store.dispatch('account/logout')
+    })
+
+// Instantiate the interceptor (you can chain it as it returns the calendarClient instance)
+createAuthRefreshInterceptor(calendarClient, refreshJWTLogic, {
+  statusCodes: [401, 403]
+})
+```
+Something to note, all the requests that are being watched, they need to return promises.
