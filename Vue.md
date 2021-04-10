@@ -578,3 +578,10 @@ Read it in the docs, [here](https://vuex.vuejs.org/guide/modules.html#accessing-
 ## 52. Do not use optional chaining in Vue templates.
 
 Do not use optional chaining in vue’s template, you can run into syntax errors thrown by Webpack since Vue 2 doesn’t support optional chaining in templates, for more info, refer to this [issue](https://github.com/vuejs/vue/issues/11088).
+
+## 53. When handling 404 errors, best to use `router.replace` instead of `router.push`
+
+It acts like `router.push`, the only difference is that it navigates without pushing a new history entry, as its name suggests - it replaces the current entry.
+
+It prevents the case where the user would be stuck in a loop, being sent to the 404 page again and again upon clicking the browser back button.
+[Read more](https://router.vuejs.org/guide/essentials/navigation.html#router-replace-location-oncomplete-onabort)
