@@ -72,7 +72,7 @@ For further reading, please refer [this](https://github.com/axios/axios#request-
 
 ## 3. JWT access and refresh using `axios-auth-refresh` package
 
-```
+```js
 /* eslint-disable no-console */
 import axios from 'axios'
 import store from '@/store'
