@@ -322,3 +322,8 @@ https://serversideup.net/using-tailwindcss-to-design-your-mobile-app/
 
 ## 19. Fighting the space between inline-block elements
 https://css-tricks.com/fighting-the-space-between-inline-block-elements/
+
+## 20. TailwindCSS inline text-opacity gripe
+
+We have to always specify text color too when we apply text-opacity
+For some reason, it doesn't seem to work with inherited color
