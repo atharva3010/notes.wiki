@@ -1,3 +1,7 @@
+## 0. In case of vue not being recognised as a global command
+
+Make sure you have Yarn bin in your path, read [here](https://github.com/vuejs/vue-cli/issues/347#issuecomment-552093986)
+
 ## 1. Transitions only work in certain cases
 
 Vue provides a transition wrapper component, allowing you to add entering/leaving transitions for any element or component in the following contexts:
