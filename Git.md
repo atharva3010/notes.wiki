@@ -49,3 +49,7 @@ git remote update origin --prune
 
 ## 4. Git workflows:
 https://blog.programster.org/git-workflows
+
+## 5. When you have fucked a branch due to rebase, cherry-pick your commits on a new branch
+
+https://mattstauffer.com/blog/how-to-merge-only-specific-commits-from-a-pull-request/
