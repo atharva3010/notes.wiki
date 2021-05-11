@@ -267,6 +267,8 @@ console.log(new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' 
 // expected output: "123.456,79 €"
 ```
 
+This should be used instead of `toLocaleString()` since it seems to perform better when dealing with a large set of numbers, for more info look at the stack overflow answer [here](https://stackoverflow.com/questions/39751736/what-is-the-relation-between-number-prototype-tolocalestring-and-intl-numberfo#:~:text=prototype.-,toLocaleString()%20.,a%20large%20amount%20of%20numbers.)
+
 ## 19. Promises chaining
 
 ```js
