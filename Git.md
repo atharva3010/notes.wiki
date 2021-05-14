@@ -53,3 +53,16 @@ https://blog.programster.org/git-workflows
 ## 5. When you have fucked a branch due to rebase, cherry-pick your commits on a new branch
 
 https://mattstauffer.com/blog/how-to-merge-only-specific-commits-from-a-pull-request/
+
+## 5. When using wsl 2
+
+Use this:
+```
+[user]
+	email = mailatharvasharma@gmail.com
+	name = Atharva Sharma
+[credential]
+	helper = /mnt/e/Git/mingw64/libexec/git-core/git-credential-manager.exe
+[core]
+	editor = code --wait
+```
