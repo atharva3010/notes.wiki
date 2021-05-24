@@ -66,3 +66,13 @@ Use this:
 [core]
 	editor = code --wait
 ```
+
+## 6. Push Branch to Another Branch
+
+In some cases, you may want to push your changes to another branch on the remote repository.
+
+In order to push your branch to another remote branch, use the “git push” command and specify the remote name, the name of your local branch as the name of the remote branch.
+```
+$ git push <remote> <local_branch>:<remote_name>
+```
+For more details, [read](https://devconnected.com/how-to-push-git-branch-to-remote/).
