@@ -79,9 +79,11 @@ For more details, [read](https://devconnected.com/how-to-push-git-branch-to-remo
 
 ## 7. To delete all branches except the one that is checked out
 
-`git branch | grep -v "(^\*)" | xargs git branch -D`
+`git branch | grep -v "(^\*)" | xargs git branch -d`
 
 To exclude certain branches:
-`git branch | grep -v "(^\*|branch-1|branch-2)" | xargs git branch -D`
+`git branch | grep -v "(^\*|branch-1|branch-2)" | xargs git branch -d`
+
+Note: `-d` deletes only branches that have been fully-merged. To delete un-merged branches too, use `-D`.
 
 Read more [here](https://nickymeuleman.netlify.app/blog/delete-git-branches)
