@@ -76,3 +76,12 @@ In order to push your branch to another remote branch, use the “git push” co
 $ git push <remote> <local_branch>:<remote_name>
 ```
 For more details, [read](https://devconnected.com/how-to-push-git-branch-to-remote/).
+
+## 7. To delete all branches except the one that is checked out
+
+`git branch | grep -v "(^\*)" | xargs git branch -D`
+
+To exclude certain branches:
+`git branch | grep -v "(^\*|branch-1|branch-2)" | xargs git branch -D`
+
+Read more [here](https://nickymeuleman.netlify.app/blog/delete-git-branches)
