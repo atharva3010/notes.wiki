@@ -25,6 +25,8 @@ console.debug('Hi, my name is %s.', name);
 ```
 Link to the source can be found [here](https://stackoverflow.com/a/42406242/13372062).
 
+Alternatively, to display an object, we can also use `console.dir(obj)`. Although, note that it also points to the reference, so it shouldn't be used in production.
+
 ## 2. Base64 encoding/decoding
 
 We can use the window methods `btoa()` & `atob()` to encode a string into base64 and decode it.
