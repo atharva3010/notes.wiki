@@ -452,3 +452,40 @@ We just add the operator and that’s all
 ## 30. To check if a property exists in an object
 
 Use `Object.hasOwnProperty.call(obj, prop)`, reason why is explained [here](https://stackoverflow.com/a/12017703)
+
+## 31. Binding of this in `array.map()` or `array.forEach()` kind of methods
+
+If we use an arrow function as a callback, then the binding is correct:
+```js
+a = {
+  foo: 'bar',
+  things: [1, 2, 3],
+  showFooForEach: function() {
+    this.things.map((thing) => {
+      console.log(this.foo, thing);
+    });
+  }
+}
+
+a.showFooForEach();
+```
+
+If we don't want to use arrow functions, then we can use `bind()`:
+```js
+a = {
+  foo: 'bar',
+  things: [1, 2, 3],
+  showFooForEach: function() {
+    this.things.map(function(thing) {
+      console.log(this.foo, thing);
+    }.bind(this));
+  }
+}
+
+a.showFooForEach()
+```
+
+From MDN:
+> The bind() method creates a new function that, when called, has its this keyword set to the provided value, with a given sequence of arguments preceding any provided when the new function is called.
+
+For more info, read [this answer](https://stackoverflow.com/a/31866436) on Stack Overflow.
