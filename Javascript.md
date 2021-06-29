@@ -489,3 +489,7 @@ From MDN:
 > The bind() method creates a new function that, when called, has its this keyword set to the provided value, with a given sequence of arguments preceding any provided when the new function is called.
 
 For more info, read [this answer](https://stackoverflow.com/a/31866436) on Stack Overflow.
+
+## 32. Optional function callings
+
+https://www.reddit.com/r/JSdev/comments/oafg6t/the_optional_call_form_of_optional_chaining_is_an/?utm_source=share&utm_medium=ios_app&utm_name=iossmf
