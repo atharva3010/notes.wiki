@@ -589,3 +589,25 @@ It acts like `router.push`, the only difference is that it navigates without pus
 
 It prevents the case where the user would be stuck in a loop, being sent to the 404 page again and again upon clicking the browser back button.
 [Read more](https://router.vuejs.org/guide/essentials/navigation.html#router-replace-location-oncomplete-onabort)
+
+## 54. To use images
+
+Either we can use
+```html
+<img src="@/assets/img/dewaele_groep_logo.png" />
+```
+or
+```html
+<img src="DewaeleGroepLogo" />
+```
+where `DewaeleGroepLogo` is a module import.
+
+In cases of fallbacks, for eg:
+This would not work
+```html
+<img src="brand.picture || '@/assets/img/dewaele_groep_logo.png'" />
+```
+But, this would work
+```html
+<img src="brand.picture || DewaeleGroepLogo" />
+```
