@@ -614,6 +614,7 @@ But, this would work
 
 ## 55. For CSS imports, we would have to use absolute paths
 
+Where `~` represents root.
 ```css
 @font-face {
   font-family: 'Glyphicons Halflings';
