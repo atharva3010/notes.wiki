@@ -623,3 +623,35 @@ Where `~` represents root.
   src: url('~@/assets/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'), url('~@/assets/fonts/glyphicons-halflings-regular.woff2') format('woff2'), url('~@/assets/fonts/glyphicons-halflings-regular.woff') format('woff'), url('~@/assets/fonts/glyphicons-halflings-regular.ttf') format('truetype'), url('~@/assets/fonts/glyphicons-halflings-regular.svg#glyphicons_halflingsregular') format('svg');
 }
 ```
+
+## 56. How to best do constants in Vue components.
+
+```js
+// Component
+import constantMixin from './ConstantMixin.js";
+
+
+const MAX = 5;
+const MIN = 0;
+
+export default {
+  name:"MyComponent",
+  mixins:[
+    constantMixin({ MAX, MIN }),
+  ],
+}
+```
+
+```js
+// ConstantMixin.js
+export default function constantMixin(constants={}){
+  const computed = {};
+  
+  Object.keys(constants).forEach((key)=>{
+    computed[key] = ()=>constants[key];
+  });
+  
+  return { computed };
+
+}
+```
