@@ -493,3 +493,39 @@ For more info, read [this answer](https://stackoverflow.com/a/31866436) on Stack
 ## 32. Optional function callings
 
 https://www.reddit.com/r/JSdev/comments/oafg6t/the_optional_call_form_of_optional_chaining_is_an/?utm_source=share&utm_medium=ios_app&utm_name=iossmf
+
+## 33. The SetInterval/SetTimeout exceptions are not caught by try...catch clauses in the parent function.
+
+Avoid this
+
+>     The error is raised but not catched
+
+```js
+try {
+  setTimeout(() => {
+    throw new Error("An exception is raised");
+  }, 1000);
+} catch (error) {
+  console.error({ error });
+}
+```
+
+`"Uncaught Error: An exception is raised" at <anonymous>:3:11`
+
+✅ Do this instead
+
+>     The error is raised and catched
+
+```js
+setTimeout(() => {
+  try {
+    throw new Error("An exception is raised");
+  } catch (error) {
+    console.error({ error });
+  }
+}, 1000);
+```
+
+`Error: An exception is raised at <anonymous>:3:11`
+
+Read the blog post [here](https://abdessalam.dev/blog/try-catch-exceptions-settimeout-setinterval/).
