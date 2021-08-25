@@ -656,8 +656,6 @@ export default function constantMixin(constants={}){
 }
 ```
 
-# 55. Index based classes in Vue.js
+# 55. Object spread operator and mapState helper, interesting stuff
 
-The syntax follows: `:class="{ active:index == selectedItemIndex}"`
-
-I haven't seen this ever in official docs, so I won't be preaching this solution anytime soon, but it's interesting nevertheless. Read more about this [here](https://stackoverblow.wordpress.com/2021/04/03/how-modern-javascript-makes-click-simulation/)
+[Read here](https://vuex.vuejs.org/guide/state.html#object-spread-operator)
