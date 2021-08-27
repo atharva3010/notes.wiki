@@ -659,3 +659,11 @@ export default function constantMixin(constants={}){
 # 55. Object spread operator and mapState helper, interesting stuff
 
 [Read here](https://vuex.vuejs.org/guide/state.html#object-spread-operator)
+
+# 56. Event listeners on the components should not be changed case of
+
+The recommended way of using the props is: 
+- Declare them in camelCase.
+- Use them in kebab-case.
+
+However, for events, they should be listened in the exact case that they were emitted in. So if an event was emitted in camelCase, use `@camelCaseEvent=""`
