@@ -87,3 +87,12 @@ To exclude certain branches:
 Note: `-d` deletes only branches that have been fully-merged. To delete un-merged branches too, use `-D`.
 
 Read more [here](https://nickymeuleman.netlify.app/blog/delete-git-branches)
+
+## 8. To deal with situations where the git is not initialized in VSCode
+
+```bash
+$ find .git/objects/ -size 0 -delete
+$ git pull
+```
+Backup is recommended.
+Find the answer [here](https://stackoverflow.com/a/31647691).
