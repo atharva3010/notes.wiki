@@ -529,3 +529,27 @@ setTimeout(() => {
 `Error: An exception is raised at <anonymous>:3:11`
 
 Read the blog post [here](https://abdessalam.dev/blog/try-catch-exceptions-settimeout-setinterval/).
+
+## 34. When dealing with default values for arguments
+
+```js
+// We provide an empty object as default value to payload because we de-structure it later on
+export function getPropertiesGroup (payload = {}) {
+  const { url = '/api/v3/property-groups', params } = payload
+  return httpClient.get(url, { params })
+}
+```
+If `url` is `undefined`, only then will the default be applied, for all other falsy values, the check does not work.
+So,
+```
+{} // url will be set to the default
+
+{ url: undefined } // url will be set to the default
+
+{ url: '' } // url will be set to ''
+
+{ url: null } // url will be set to null
+```
+Read more [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters#passing_undefined_vs._other_falsy_values)
+
+Read more here: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters#passing_undefined_vs._other_falsy_values
