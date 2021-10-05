@@ -667,3 +667,16 @@ The recommended way of using the props is:
 - Use them in kebab-case.
 
 However, for events, they should be listened in the exact case that they were emitted in. So if an event was emitted in camelCase, use `@camelCaseEvent=""`
+
+## 57. Checkbox `v-model` value bindings
+
+```html
+    <input
+      v-model="query.test"
+      type="checkbox"
+      name="test"
+      :true-value="1"
+      :false-value="0"
+    />
+```
+[Read more](https://vuejs.org/v2/guide/forms.html#Checkbox-1)
