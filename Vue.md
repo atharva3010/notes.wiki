@@ -740,3 +740,22 @@ export default {
   </button>
 ```
 [Read the answer here](https://stackoverflow.com/a/53505581).
+
+## 60. Functional component using render function (jsx)
+
+```js
+
+Vue.component('mapbox-option-render', {
+  functional: true,
+  props: {
+    value: {
+      type: Object,
+      required: true
+    }
+  },
+  render (createElement, context) {
+    const place = context.props.value.place_name_nl
+    return createElement('span', place)
+  }
+})
+```
