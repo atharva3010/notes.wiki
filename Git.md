@@ -96,3 +96,19 @@ $ git pull
 ```
 Backup is recommended.
 Find the answer [here](https://stackoverflow.com/a/31647691).
+
+## 9. Git: Could not resolve host github.com
+
+Fix:
+
+```
+git config --global --unset http.proxy
+```
+
+https version:
+
+```
+git config --global --unset https.proxy
+```
+
+See the full answer [here](https://stackoverflow.com/a/28303453)
