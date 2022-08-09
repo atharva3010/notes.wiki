@@ -553,3 +553,8 @@ So,
 Read more [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters#passing_undefined_vs._other_falsy_values)
 
 Read more here: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters#passing_undefined_vs._other_falsy_values
+
+## 35. WebComponent event issues:
+
+- When listening to `events` from a web-component, the event values are inside an array called `detail`, hence `event.detail` should be used.
+- When using the events inside a component, not emitting them, `event.target` exists but it does not have the `value` field. We have to use `event.originalTarget` to get the `value`.
