@@ -89,3 +89,7 @@ A proper way to solve that issue is to make the input transparent and put it beh
   </div>
 </template>
 ```
+
+## 10. Disable HTML validations for a particular input using `novalidate`.
+
+Add “novalidate” to the form tag, and “formnovalidate” to the submit input.
